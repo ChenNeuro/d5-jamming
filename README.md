@@ -1,6 +1,6 @@
 # D5 jamming
 
-Project page for **Saturated, Strictly Jammed Periodic Approximants with a Non-Hyperuniform Random Limit in Dimension Five**
+Project page for **Saturated, Strictly Jammed Periodic Approximants with a Non-Hyperuniform Random Limit in Dimensions Three and Five**
 
 Yihao Chen, College of Engineering, Peking University
 
@@ -13,7 +13,11 @@ Yihao Chen, College of Engineering, Peking University
 
 *Top: a three-dimensional cross-section (x₄ = ½, x₅ = 0) of the five-dimensional packing, two layers deep, before and after one random draw of substitutions at p = ½. Lattice spheres are cut off-centre and look smaller than an inserted sphere, which is cut through its centre; all spheres are congruent. Bottom right: structure factor along a coordinate axis for L = 4, p = ½; points are direct sums over 400 periodic configurations (mean ± s.e.m.), the curve is the diffuse part from Section 6.3.*
 
-In the root lattice D5, a cluster of eight spheres can be replaced by a single sphere without losing saturation or strict jamming. Doing this at random in the cells of a sublattice gives saturated packings of identical spheres whose periodic approximants are strictly jammed with respect to every period lattice, but whose number variance grows like the window volume. Under the periodic-boundary notion of strict jamming this contradicts, in dimension five, the original Torquato–Stillinger conjecture that strictly jammed saturated packings are hyperuniform. Randomness is not essential: a deterministic, limit-periodic arrangement of the substitutions, in which every bounded patch recurs periodically, has number variance at least cR⁸ (Section 6.4). The later "defect-free" refinement of the conjecture comes without a definition of defect, so no counterexample to it is claimed; dimensions two and three are not addressed.
+![Two layers of the hexagonal close packing before and after random three-for-one substitutions, one cavity in both states between its six contacts, and a Monte Carlo estimate of the number variance](assets/hcp.png)
+
+*The three-dimensional construction (Section 7). Top: a complete A layer and the cavity layer above it, before and after one random draw at p = ½; spheres are drawn at true size. Bottom left: one cavity in both states with the six spheres of the adjacent layers that hold the inserted sphere. Bottom right: Monte Carlo Var(N_R)/R³ (76,800 centres, 64 mark fields × 1,500 windows); the difference between the substituted and the perfect packing approaches the leading term of Theorem 7.7.*
+
+In the root lattice D5, a cluster of eight spheres can be replaced by a single sphere without losing saturation or strict jamming. Doing this at random in the cells of a sublattice gives saturated packings of identical spheres whose periodic approximants are strictly jammed with respect to every period lattice, but whose number variance grows like the window volume. Under the periodic-boundary notion of strict jamming this contradicts, in dimension five, the original Torquato–Stillinger conjecture that strictly jammed saturated packings are hyperuniform. Randomness is not essential: a deterministic, limit-periodic arrangement of the substitutions, in which every bounded patch recurs periodically, has number variance at least cR⁸ (Section 6.4). The same mechanism works in dimension three (Section 7): in the hexagonal close packing, three spheres of a layer are exchanged for one sphere at the unoccupied position of that layer, and the paper proves saturation, strict jamming for every period lattice, and non-hyperuniformity under random exchanges. The later "defect-free" refinement of the conjecture comes without a definition of defect, so no counterexample to it is claimed; dimension two is not addressed.
 
 ## Status
 
@@ -31,6 +35,9 @@ python check_jamming_lp.py 2 4 backbone     # negative control: reports unjammin
 python check_bar_nullity.py 8 8             # null space dimension, ~4 min
 python check_layered_variance.py            # Section 6.4: proof chain and variance exponents, ~1 min
 python make_page_assets.py                  # images and data for the project page
+python lowdim/hcp_stress_certificate.py     # Section 7: exact check of the equilibrium stress, L = 4..7
+python lowdim/hcp_checks.py                 # Section 7: geometry, saturation inequalities, LP, voids (run inside lowdim/)
+python lowdim/lowdim_search.py              # exhaustive search for substitution sites in low dimensions
 ```
 
 Compile the paper with `pdflatex d5_jamming.tex` (twice) or `latexmk -pdf d5_jamming.tex`.
@@ -39,7 +46,7 @@ Compile the paper with `pdflatex d5_jamming.tex` (twice) or `latexmk -pdf d5_jam
 
 ```bibtex
 @misc{chen2026d5jamming,
-  title  = {Saturated, Strictly Jammed Periodic Approximants with a Non-Hyperuniform Random Limit in Dimension Five},
+  title  = {Saturated, Strictly Jammed Periodic Approximants with a Non-Hyperuniform Random Limit in Dimensions Three and Five},
   author = {Chen, Yihao},
   year   = {2026},
   note   = {Preprint}

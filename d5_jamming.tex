@@ -1,13 +1,13 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype,graphicx}
 \usepackage[margin=1.0in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\small $D_5$ random substitution}
+\lhead{\small Random substitutions in $D_5$ and hcp}
 \cfoot{\thepage}
 \setlength{\headheight}{14pt}
 \newtheorem{theorem}{Theorem}[section]
@@ -27,14 +27,15 @@
 \newcommand{\norm}[1]{\left\lVert#1\right\rVert}
 \newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
 \title{Saturated, Strictly Jammed Periodic Approximants\\
-with a Non-Hyperuniform Random Limit in Dimension Five}
+with a Non-Hyperuniform Random Limit\\
+in Dimensions Three and Five}
 \author{Yihao Chen\\[2pt]
 {\normalsize College of Engineering, Peking University}}
 \date{28 November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We give an explicit eight-to-one substitution of congruent spheres in the root lattice $D_5$. For any even $L\ge4$, a periodic common backbone supports either eight original lattice centers or one new center in each cavity of the cavity lattice $L\Z^5$. Every choice of substitutions is a saturated packing without rattlers, and every periodic choice is strictly jammed with respect to each of its period lattices, including cell strains of nonincreasing volume. The proof uses intact contact lines to eliminate macroscopic strain and intersecting four-dimensional lattice slices to eliminate internal velocities. Independent substitutions with probability $p$, followed by a uniform random translation, yield a stationary ergodic packing whose number variance in a ball of radius $R$ is $cR^5+O(R^4)$ with the explicit constant $c=49\kappa_5p(1-p)/L^5>0$, so the packing is not hyperuniform; correlated substitutions even give variance of order $R^9$. Randomness is not needed: a deterministic, limit-periodic choice of substitutions, in which every bounded patch of the packing recurs periodically, has number variance at least $cR^8$. A fixed-particle-number periodic ensemble has the positive limiting small-wavevector structure factor $49p(1-p)/(L^5/2-7p)$, approximately $0.024$ for $L=4$, $p=1/2$. Under the periodic-boundary notion of strict jamming this is a counterexample, in dimension five, to the original Torquato--Stillinger conjecture that strictly jammed saturated packings of identical spheres are hyperuniform. It shows rigorously that saturation does not exclude all point defects, in agreement with the later ``defect-free'' refinement of the conjecture, to which the construction is not a counterexample. For nonperiodic assignments we prove rigidity against affine-at-infinity motions with finitely supported corrections, and first-order rigidity against all corrections that vanish at infinity; the role of the admissible motions at infinity is discussed separately.
+We give an explicit eight-to-one substitution of congruent spheres in the root lattice $D_5$. For any even $L\ge4$, a periodic common backbone supports either eight original lattice centers or one new center in each cavity of the cavity lattice $L\Z^5$. Every choice of substitutions is a saturated packing without rattlers, and every periodic choice is strictly jammed with respect to each of its period lattices, including cell strains of nonincreasing volume. The proof uses intact contact lines to eliminate macroscopic strain and intersecting four-dimensional lattice slices to eliminate internal velocities. Independent substitutions with probability $p$, followed by a uniform random translation, yield a stationary ergodic packing whose number variance in a ball of radius $R$ is $cR^5+O(R^4)$ with the explicit constant $c=49\kappa_5p(1-p)/L^5>0$, so the packing is not hyperuniform; correlated substitutions even give variance of order $R^9$. Randomness is not needed: a deterministic, limit-periodic choice of substitutions, in which every bounded patch of the packing recurs periodically, has number variance at least $cR^8$. The same mechanism works in dimension three: in the hexagonal close packing, three spheres of a layer can be exchanged for one sphere at the unoccupied position of that layer, and we prove that the resulting packings are saturated, strictly jammed with respect to every period lattice, and not hyperuniform when the exchanges are made at random. A fixed-particle-number periodic ensemble has the positive limiting small-wavevector structure factor $49p(1-p)/(L^5/2-7p)$, approximately $0.024$ for $L=4$, $p=1/2$. Under the periodic-boundary notion of strict jamming this is a counterexample, in dimensions three and five, to the original Torquato--Stillinger conjecture that strictly jammed saturated packings of identical spheres are hyperuniform. It shows rigorously that saturation does not exclude all point defects, in agreement with the later ``defect-free'' refinement of the conjecture, to which the construction is not a counterexample. For nonperiodic assignments we prove rigidity against affine-at-infinity motions with finitely supported corrections, and first-order rigidity against all corrections that vanish at infinity; the role of the admissible motions at infinity is discussed separately.
 \end{abstract}
 \noindent\textbf{Keywords:} sphere packing; strict jamming; saturation; hyperuniformity; root lattice; rigidity; thermodynamic limit.
 
@@ -45,7 +46,7 @@ Torquato and Stillinger conjectured that any strictly jammed saturated infinite 
 \end{equation}
 Here all spheres have diameter $\sqrt{2}$. A packing has mutual center distances at least $\sqrt{2}$, and it is saturated when every point in $\R^d$ is at distance strictly less than $\sqrt{2}$ from some center. Equality would allow insertion of a further sphere.
 
-The saturation hypothesis removes the obvious obstruction. Randomly deleting a finite fraction of the spheres of a strictly jammed lattice packing, while avoiding the small vacancy clusters that would unjam it, leaves a packing that is still strictly jammed but no longer hyperuniform \cite{SST2003,T2018rep}; more generally, uncorrelated point defects degrade hyperuniformity in proportion to their concentration \cite{KT2018}. Such vacancy-riddled packings are not saturated. Numerical studies of maximally random jammed packings in dimensions three to five support hyperuniformity of those disordered states \cite{MJT2023}; they do not bear on defective crystals. Torquato later observed that ``the saturation condition may not prohibit all defect types'' \cite{T2021}, naming dislocations as a possibility, and proposed the refined statement that any strictly jammed infinite packing of identical spheres that is defect-free is hyperuniform. We are not aware of an explicit packing in the literature that is proved to be saturated, strictly jammed and non-hyperuniform. This paper supplies one in dimension five. It is a random arrangement of point defects in a crystal: a cluster of eight spheres of $D_5$ is replaced by a single sphere, in such a way that neither saturation nor strict jamming is lost. The construction therefore shows rigorously that the saturation hypothesis of the original conjecture is insufficient in $\R^5$. It is consistent with the refined conjecture of \cite{T2021}, because the substitutions are defects relative to $D_5$; no counterexample to the refined statement is claimed. Section~\ref{sec:toeplitz} shows, however, that the effect does not depend on randomness or on isolated irregularities: a deterministic limit-periodic arrangement of the two cavity states is already non-hyperuniform. Whether such an arrangement counts as defect-free is a matter of definition, which \cite{T2021} leaves open. The physically most relevant dimensions two and three are not addressed and remain open.
+The saturation hypothesis removes the obvious obstruction. Randomly deleting a finite fraction of the spheres of a strictly jammed lattice packing, while avoiding the small vacancy clusters that would unjam it, leaves a packing that is still strictly jammed but no longer hyperuniform \cite{SST2003,T2018rep}; more generally, uncorrelated point defects degrade hyperuniformity in proportion to their concentration \cite{KT2018}. Such vacancy-riddled packings are not saturated. Numerical studies of maximally random jammed packings in dimensions three to five support hyperuniformity of those disordered states \cite{MJT2023}; they do not bear on defective crystals. Torquato later observed that ``the saturation condition may not prohibit all defect types'' \cite{T2021}, naming dislocations as a possibility, and proposed the refined statement that any strictly jammed infinite packing of identical spheres that is defect-free is hyperuniform. We are not aware of an explicit packing in the literature that is proved to be saturated, strictly jammed and non-hyperuniform. This paper supplies such packings in dimensions five and three. Each is a random arrangement of point defects in a crystal: a cluster of eight spheres of $D_5$, or of three spheres of the hexagonal close packing, is replaced by a single sphere, in such a way that neither saturation nor strict jamming is lost. The constructions therefore show rigorously that the saturation hypothesis of the original conjecture is insufficient in $\R^5$ and in $\R^3$. Sections~2--6 treat $D_5$, where the argument is shortest; Section~\ref{sec:hcp} treats the three-dimensional case. It is consistent with the refined conjecture of \cite{T2021}, because the substitutions are defects relative to $D_5$; no counterexample to the refined statement is claimed. Section~\ref{sec:toeplitz} shows, however, that the effect does not depend on randomness or on isolated irregularities: a deterministic limit-periodic arrangement of the two cavity states is already non-hyperuniform. Whether such an arrangement counts as defect-free is a matter of definition, which \cite{T2021} leaves open. Dimension two is not addressed: an exhaustive search finds no analogous site in the triangular lattice (Remark~\ref{rem:lowdim}).
 
 \begin{definition}[Periodic strict jamming]\label{def:strict}
 For a periodic packing with full-rank period lattice $\Lambda$, allow continuous motions of its finitely many labeled center representatives and of the lattice, starting from the given configuration. At time $t$ the lattice is $F_t\Lambda$, where $F_0=I$, $\det F_t>0$ and $\det F_t\le1$. All distances between distinct periodic images must remain at least $\sqrt{2}$. The packing is strictly jammed with respect to $\Lambda$ if no such motion can leave the initial configuration modulo a common Euclidean isometry. We use the fixed-label local definition; nontrivial continuous motions cannot start from an isolated configuration modulo isometries.
@@ -69,7 +70,7 @@ In particular $X$ is not hyperuniform.
 \end{enumerate}
 Statements \textup{(i)} and \textup{(ii)} hold for every assignment, random or not; in particular they hold for every stationary ergodic field of marks, suitable correlated fields give $\Var(N_R)\ge cR^9$ (Remark~\ref{rem:fields}), and a deterministic limit-periodic assignment gives $\Var(N_R)\ge cR^8$ (Theorem~\ref{thm:toeplitz}).
 \end{theorem}
-For $L=4$ and $p=1/2$ the limit \eqref{eq:mainS} equals $49/2034\approx2.41\times10^{-2}$; for $L=8$ it equals $49/65522\approx7.48\times10^{-4}$.
+The three-dimensional counterpart of Theorem~\ref{thm:main} is Theorem~\ref{thm:hcpmain}. For $L=4$ and $p=1/2$ the limit \eqref{eq:mainS} equals $49/2034\approx2.41\times10^{-2}$; for $L=8$ it equals $49/65522\approx7.48\times10^{-4}$.
 
 \section{Exact geometry of the substitution}\label{sec:geometry}
 Let $e_1,\ldots,e_5$ denote the standard basis and set
@@ -91,6 +92,13 @@ The backbone $K$ is $L\Z^5$-periodic. In state $A$ ($\xi_z=0$) the cavity contai
 \begin{remark}[Layer picture]
 The lattice $D_5$ is a stack of translates of $D_4$ in the hyperplanes $x_5=k$, $k\in\Z$. The set $H$ consists of the eight points of the layer $x_5=0$ nearest to $c$, which form a regular cross-polytope, and $c$ is a deep hole of that layer. It lies in a coset of $D_4$ used neither by the layer $x_5=0$ nor by the layers $x_5=\pm1$, which is why a sphere at $c$ exactly touches the adjacent layers. The same cosets govern the layered packings with the density of $D_5$ described in \cite{CS1995}, in which whole layers are shifted; further packings of that density are constructed in \cite{CR2024}. Here, by contrast, a single cross-polytope is exchanged for one sphere and the density changes.
 \end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{assets/hero.png}
+\caption{The construction in $D_5$ for $L=4$. Top: the three-dimensional cross-section $x_4=\tfrac12$, $x_5=0$ of the packing, two layers $x_3\in\{0,1\}$ deep, before and after one draw of independent marks with $p=\tfrac12$ on nine cavities. Lattice centres meet this flat at distance $\tfrac12$ and appear as balls of radius $\tfrac12$; the eight centres of a cluster (dark) appear at the corners of a unit cube; an inserted centre (red) lies in the flat and appears with its full radius $1/\sqrt2$. All spheres of the packing are congruent. Bottom left: one cavity in both states. Bottom right: the structure factor along $e_1$; points are direct sums over periodic configurations with cell $16^5$ (mean $\pm$ standard error over $400$ independent configurations), the curve is $S_{\mathrm{diff}}$ of Section~\ref{sec:S}.}
+\label{fig:d5}
+\end{figure}
 
 \begin{lemma}[Nonoverlap]\label{lem:packing}
 Every $X_\xi$ is a packing.
@@ -385,10 +393,189 @@ The statement of \cite{T2021} does not define ``defect-free'', so we do not clai
 Numerically the exponent $8$ is sharp: exact layer counts for $R\le160$, and the leading term of \eqref{eq:Wa} up to $R\approx8\times10^4$, give local exponents between $7.99$ and $8.01$ for $L=4$. For Sturmian layer sequences (the Fibonacci word) the same computations give exponents oscillating between $5.8$ and $6.2$, still above the threshold $5$. Both values agree with the heuristic $\Var(N_R)\approx R^{9-\alpha}$, where $\alpha$ is the small-wavenumber exponent of the one-dimensional sequence, equal to $1$ for period doubling and $3$ for the Fibonacci tiling according to \cite{OSST2019}. We have no proof in the Sturmian case.
 \end{remark}
 
-\section{Conclusion and scope}
-Theorems~\ref{thm:sat}, \ref{thm:strict}, \ref{thm:infinite}, \ref{thm:var} and \ref{thm:toeplitz}, Lemma~\ref{lem:lock}, Corollary~\ref{cor:periodic}, Proposition~\ref{prop:c0} and the structure-factor calculation of Section~\ref{sec:S} prove Theorem~\ref{thm:main}. Saturated packings of identical spheres in $\R^5$ that are strictly jammed with respect to every period lattice therefore have stationary ergodic thermodynamic limits that are not hyperuniform, with $S(k\to0)\approx2.4\times10^{-2}$ for $L=4$, $p=1/2$ in the independent case, and with number variance of order at least $R^9$ for suitably correlated marks. With strict jamming understood through periodic boundary conditions, the form in which it is defined in \cite{CSS2014} and tested in \cite{Donev2004}, this contradicts the original conjecture of \cite{TS2003} in dimension five.
+\section{Dimension three: a substitution in the hexagonal close packing}\label{sec:hcp}
+In this section spheres have diameter $1$. Packings, saturation and Definition~\ref{def:strict} are understood with $1$ in place of $\sqrt2$. Figure~\ref{fig:hcp} shows the construction.
 
-Three limitations should be kept in view. First, the random substitutions are point defects relative to $D_5$, so they do not address the refined defect-free conjecture of \cite{T2021}; they show that some hypothesis beyond saturation is necessary. The deterministic example of Section~\ref{sec:toeplitz} has no isolated irregularity and is still not hyperuniform, but whether it is defect-free cannot be decided without a definition (Remark~\ref{rem:toeplitz}). Second, for nonperiodic realizations we prove finite-support rigidity (Theorem~\ref{thm:infinite}) and first-order rigidity against corrections vanishing at infinity (Proposition~\ref{prop:c0}), but not a nonlinear statement for infinitely supported corrections, nor uniform stability, which is known for $D_5$ itself \cite{BBC1998}. By Remark~\ref{rem:limits}, bounded infinitely supported corrections cannot be excluded for any packing, the perfect lattice $D_5$ included, and by Remark~\ref{rem:LR} the random packing is not strictly jammed in the non-mechanical sense of \cite{LR2025}. Third, the construction relies on the exact contact geometry of the half-cube cavity in $D_5$, in which the inserted sphere touches sixteen backbone spheres; we have no analogue in dimensions two and three.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{assets/hcp.png}
+\caption{The construction in the hexagonal close packing for $L=4$; spheres are drawn with their true radius. Top: a complete layer of type $A$ and, above it, a cavity layer of type $B$, before and after one draw of independent marks with $p=\tfrac12$; the layer above the cavity layer is omitted. Dark: the three spheres $r_i$ of a cavity in state $A$; red: an inserted sphere. Bottom left: one cavity in both states with the six spheres $q_i^\pm$ of the adjacent layers, which are the contacts of the inserted sphere. Bottom right: a Monte Carlo estimate of $\operatorname{Var}(N_R)/R^3$ in a periodic sample of $76\,800$ centres, $64$ mark fields with $1500$ random windows each, for the perfect packing and for the substituted one; their difference is compared with the leading term of Theorem~\ref{thm:hcpmain}.}
+\label{fig:hcp}
+\end{figure}
+
+\subsection{Geometry}
+Let $T=\Z a_1+\Z a_2\subset\R^2$ with $a_1=(1,0)$, $a_2=(\tfrac12,\tfrac{\sqrt3}2)$, let $\beta=(\tfrac12,\tfrac{\sqrt3}6)$ and $h=\sqrt{2/3}$. The three cosets $T$, $T+\beta$, $T+2\beta$ are the positions of types $A$, $B$, $C$; a point of one coset has exactly three points of each other coset at distance $1/\sqrt3$, and all further ones at distance at least $2/\sqrt3$. The hexagonal close packing is
+\[
+ P=\{(t,kh): t\in T,\ k\ \text{even}\}\ \cup\ \{(t+\beta,kh): t\in T,\ k\ \text{odd}\},
+\]
+with layers $z=kh$ of type $A$ for even $k$ and of type $B$ for odd $k$. Two centres touch when they are adjacent in a layer or lie in consecutive layers at horizontal distance $1/\sqrt3$; every centre has twelve contacts. No layer uses the positions of type $C$.
+
+Let $e_1,e_2,e_3$ be the three vectors of length $1/\sqrt3$ from a position of type $C$ to the nearest positions of type $B$; thus $e_1+e_2+e_3=0$, the differences $e_i-e_j$ ($i\ne j$) are the six unit vectors of $T$, and $-e_i$ points to the nearest positions of type $A$. Fix an integer $L\ge4$. For $t\in T$ and $m\in\Z$ put
+\[
+ c_{t,m}=(2\beta+Lt,\ (4m+1)h),\qquad H_{t,m}=\{c_{t,m}+(e_i,0): i=1,2,3\},
+\]
+\[
+ K=P\setminus\bigcup_{t,m}H_{t,m},\qquad
+ X_\xi=K\ \cup\!\bigcup_{\xi_{t,m}=0}H_{t,m}\ \cup\!\bigcup_{\xi_{t,m}=1}\{c_{t,m}\},\qquad \xi\in\{0,1\}^{T\times\Z}.
+\]
+The cavity sites lie in every fourth layer, at positions of type $C$; in state $A$ a cavity holds the three spheres of $P$, in state $B$ a single sphere. The backbone $K$ is periodic with respect to $\Gamma=LT\oplus4h\Z$, a lattice of covolume $2\sqrt2L^2$ with $4L^2$ points of $P$ per cell.
+
+For one site $c$ we name the centres near it, writing $(v,\sigma h)$ for the horizontal and vertical offset from $c$ and $\sigma=\pm1$:
+\[
+ r_i=(e_i,0),\quad b_i=(-2e_i,0),\quad s_{ij}=(2e_i-e_j,0)\ (i\ne j),\quad q_i^\sigma=(-e_i,\sigma h),\quad o_i^\sigma=(2e_i,\sigma h).
+\]
+The $r_i$ form the cluster. All the others belong to $K$ because $L\ge4$. The twelve contacts of $r_i$ in $P$ are the two other cluster spheres, $b_j$ and $s_{ij}$ for $j\ne i$ in its own layer, and $o_i^\sigma$, $q_j^\sigma$ ($j\ne i$) in the two adjacent layers.
+
+\begin{lemma}[Nonoverlap]\label{lem:hcppack}
+Every $X_\xi$ is a packing, and an inserted centre $c$ touches exactly the six centres $q_i^\sigma$.
+\end{lemma}
+\begin{proof}
+Let $c$ be a site in layer $k$. In layer $k$ the centres other than the cluster are at horizontal distance at least $2/\sqrt3>1$. In layers $k\pm1$, of type $A$, the horizontal distance to $c$ is at least $1/\sqrt3$, so the distance is at least $(1/3+2/3)^{1/2}=1$, with equality exactly for the $q_i^\sigma$. Other layers are at vertical distance at least $2h>1$. Two inserted centres are at least $\min(L,4h)>1$ apart.
+\end{proof}
+
+\subsection{Saturation}
+\begin{theorem}[Saturation in dimension three]\label{thm:hcpsat}
+Every $X_\xi$ is saturated.
+\end{theorem}
+\begin{proof}
+Every $y=(y',z)\in\R^3$ is within $1/\sqrt2$ of $P$: choose $k$ with $|z-kh|\le h/2$ and a centre of layer $k$ at horizontal distance at most $1/\sqrt3$, the covering radius of a triangular lattice of unit spacing; then the squared distance is at most $1/3+1/6$. Suppose $y$ is an admissible insertion centre and let $r$ be a nearest point of $P$. Since $\rho^2:=\norm{y-r}^2\le1/2<1$, the point $r$ is absent from $X_\xi$, so $r=r_1$, say, for a site $c$ in state $B$.
+
+Let $\hat e=\sqrt3\,e_1$, let $\hat e^\perp$ be a horizontal unit vector orthogonal to it and $\hat z$ the vertical unit vector, and write $y-r_1=\alpha\hat e+\gamma\hat e^\perp+\zeta\hat z$. Choose signs $\varepsilon,\varepsilon'\in\{\pm1\}$ with $\varepsilon\gamma=|\gamma|$ and $\varepsilon'\zeta=|\zeta|$. The vectors
+\[
+ n_s=\tfrac{\sqrt3}2\hat e+\tfrac12\varepsilon\,\hat e^\perp,\qquad n_o=\tfrac1{\sqrt3}\hat e+h\varepsilon'\hat z
+\]
+are unit vectors from $r_1$ to centres of $K$, namely to one of $s_{12},s_{13}$ and to one of $o_1^\pm$. For a centre $x$ with $\norm{x-r_1}=1$ the condition $\norm{y-x}\ge1$ reads $(y-r_1)\cdot(x-r_1)\le\rho^2/2$, and $c-r_1=-\hat e/\sqrt3$. The three conditions $\norm{y-c}\ge1$, $\norm{y-(r_1+n_s)}\ge1$, $\norm{y-(r_1+n_o)}\ge1$ therefore give
+\begin{equation}\label{eq:hcpsat}
+ \alpha\ \ge\ \tfrac1{\sqrt3}-\tfrac{\sqrt3}2\rho^2,\qquad
+ |\gamma|\ \le\ \rho^2-\sqrt3\,\alpha,\qquad
+ h|\zeta|\ \le\ \tfrac12\rho^2-\tfrac1{\sqrt3}\alpha .
+\end{equation}
+The second gives $\alpha\le\rho^2/\sqrt3$, and with the first, $\rho^2\ge2/5$. Put $t=\rho^2\in[\tfrac25,\tfrac12]$ and $\alpha_0=\tfrac1{\sqrt3}-\tfrac{\sqrt3}2t$. The right-hand sides in \eqref{eq:hcpsat} are nonnegative, so
+\[
+ t=\alpha^2+\gamma^2+\zeta^2\ \le\ g(\alpha):=\alpha^2+(t-\sqrt3\alpha)^2+\tfrac32\bigl(\tfrac t2-\tfrac{\alpha}{\sqrt3}\bigr)^2,\qquad \alpha_0\le\alpha\le\tfrac t{\sqrt3}.
+\]
+The function $g$ is convex, so it is bounded by its values at the end points, $g(t/\sqrt3)=\tfrac38t^2$ and $g(\alpha_0)=\tfrac{17}2t^2-7t+\tfrac32$. Both are smaller than $t$ on $[\tfrac25,\tfrac12]$: the first trivially, the second because $17t^2-16t+3<0$ between its roots $(8\pm\sqrt{13})/17\approx0.26,\ 0.68$. This contradiction shows that no insertion is possible.
+\end{proof}
+
+\subsection{An equilibrium stress on the backbone}
+A \emph{stress} assigns a weight $\omega\ge0$ to every contact of $K$; it is in equilibrium if at every centre $x$ the weighted sum of the contact vectors from $x$ vanishes. In a layer, a \emph{line} is a maximal straight row of points of $P$ at unit spacing.
+
+\begin{lemma}[Stress]\label{lem:stress}
+The following $\Gamma$-periodic weights form an equilibrium stress on $K$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Contacts between consecutive layers have weight $1$, except that the contacts $b_iq_i^\sigma$ have weight $3$ and the contacts $s_{ij}o_i^\sigma$ have weight $\tfrac32$.
+\item In the two layers adjacent to a cavity layer, the contacts $q_i^\sigma q_j^\sigma$ have weight $1$ and the contacts $o_i^\sigma q_j^\sigma$ $(j\ne i)$ have weight $\tfrac12$; all other contacts in these layers, and all contacts in the layers $z=(4m+3)h$, have weight $0$.
+\item In a cavity layer the weight of a contact depends on its line: $\tfrac43$ if the line contains exactly one cluster sphere of some cavity; $\tfrac13$ if it contains two; if it contains $s_{ij}$ and $s_{im}$ for some cavity and $\{i,j,m\}=\{1,2,3\}$, the contact $s_{ij}s_{im}$ has weight $0$ and the other contacts of the line have weight $\tfrac13$; all other lines have weight $0$.
+\end{enumerate}
+Every contact between consecutive layers has positive weight. Over one period of $\Gamma$ the weights of these contacts sum to $12L^2$ and those of the contacts within layers to $6L$, and
+\begin{equation}\label{eq:virial}
+ \sum_{\text{contacts}}\omega\,vv^{\mathsf T}=\operatorname{diag}(a,a,b),\qquad a=2L^2+3L\ <\ b=8L^2 ,
+\end{equation}
+where $v$ is the unit contact vector.
+\end{lemma}
+\begin{proof}
+Because $L\ge4$ the three cases in (iii) exclude one another and the centres named for different cavities are distinct, so equilibrium can be checked one cavity at a time. At a centre none of whose contacts has a modified weight, the six contacts to the adjacent layers have vectors $(w_l,\pm h)$, $l=1,2,3$, with $w_1+w_2+w_3=0$ and equal weights, and on each line through the centre its two contacts have equal weights; the sum vanishes. It remains to treat $q_i^\sigma$, $o_i^\sigma$, $b_i$ and $s_{ij}$; let $\{i,j,m\}=\{1,2,3\}$ and take $\sigma=+$.
+
+\emph{At $q_i^+$.} The three contacts to the layer above contribute $(0,3h)$. Below, $r_j$ and $r_m$ are absent and the contact to $b_i$ contributes $3(-e_i,-h)$. In the layer, the contacts to $q_j^+,q_m^+$ contribute $(e_i-e_j)+(e_i-e_m)=3e_i$ and those to $o_j^+,o_m^+$ contribute $\tfrac12\bigl((2e_j+e_i)+(2e_m+e_i)\bigr)=0$.
+
+\emph{At $o_i^+$.} Above: $(0,3h)$. Below, $r_i$ is absent and the contacts to $s_{ij},s_{im}$ contribute $\tfrac32\bigl((-e_j,-h)+(-e_m,-h)\bigr)=(\tfrac32e_i,-3h)$. In the layer, the contacts to $q_j^+,q_m^+$ contribute $\tfrac12\bigl((-e_j-2e_i)+(-e_m-2e_i)\bigr)=-\tfrac32e_i$.
+
+\emph{At $b_i$.} The contacts to the adjacent layers are $(e_l,\pm h)$, $l=1,2,3$, with weight $3$ for $l=i$ (these lead to $q_i^\pm$) and $1$ otherwise; they contribute $2(3e_i+e_j+e_m)=4e_i$. In the layer, $b_i$ touches the absent spheres $r_j$ and $r_m$. The line through $r_j$ and $b_i$ contains no other cluster sphere, so the contact of $b_i$ opposite to $r_j$ has weight $\tfrac43$ and vector $b_i-r_j=e_m-e_i$; likewise for $r_m$. They contribute $\tfrac43(e_m+e_j-2e_i)=-4e_i$. On the third line through $b_i$ the two contacts have equal weights.
+
+\emph{At $s_{ij}$.} The contacts to the adjacent layers are $(e_l,\pm h)$ with weight $\tfrac32$ for $l=j$ (these lead to $o_i^\pm$) and $1$ otherwise; they contribute $2(\tfrac32e_j+e_i+e_m)=e_j$. In the layer, the line through $r_i$ and $s_{ij}$ also contains $r_j$, so the contact of $s_{ij}$ opposite to the absent $r_i$ has weight $\tfrac13$ and vector $e_i-e_j$. On the line through $s_{ij}$ and $s_{im}$ the contact to $s_{im}$ has weight $0$ and the opposite one has weight $\tfrac13$ and vector $e_m-e_j$. They contribute $\tfrac13(e_i+e_m-2e_j)=-e_j$. On the third line the two contacts have equal weights.
+
+For the totals: without the modifications the $4L^2$ centres of a period would carry $12L^2$ contacts between layers of weight $1$; eighteen of them are absent, six have weight $3$ and twelve have weight $\tfrac32$, which leaves the sum unchanged. Within layers, (ii) contributes $2(3+6\cdot\tfrac12)=12$ and (iii) contributes $3(L-2)\tfrac43+3(L-3)\tfrac13+3(L-1)\tfrac13=6L-12$. The stress is invariant under the rotation of order three about the vertical axis through a site, so the matrix in \eqref{eq:virial} is $\operatorname{diag}(a,a,b)$; a contact between layers has $v_3^2=\tfrac23$ and one within a layer has $v_3=0$, whence $b=\tfrac23\cdot12L^2$ and $2a=\tfrac13\cdot12L^2+6L$.
+\end{proof}
+The script \texttt{lowdim/hcp\_stress\_certificate.py} accompanying the paper repeats this verification in exact rational arithmetic at every centre of a period, for $L=4,\ldots,7$.
+
+\subsection{Strict jamming}
+\begin{theorem}[Periodic strict jamming of the backbone]\label{thm:hcpstrict}
+The backbone $K$ is strictly jammed with respect to every full-rank sublattice $\Lambda$ of $\Gamma$.
+\end{theorem}
+\begin{proof}
+As in Section~\ref{sec:rigid}, consider a first-order motion $u(x)=Ex+w(x)$ of $K$ with $E$ symmetric, $\tr E\le0$ and $w$ periodic with respect to $\Lambda$; for every contact $x,x+v$ of $K$,
+\begin{equation}\label{eq:hcpedge}
+ v^{\mathsf T}Ev+v\cdot(w(x+v)-w(x))\ \ge\ 0 .
+\end{equation}
+
+\emph{Step 1: lines.} The layers $z=kh$ with $k\not\equiv1\pmod4$ contain no cavity, so each of their lines consists of contacts of $K$. Summing \eqref{eq:hcpedge} along a line over a period of $\Lambda$ gives $v^{\mathsf T}Ev\ge0$ for the three horizontal contact directions $v$; their sum is $\tfrac32(E_{11}+E_{22})$, so $\tau:=E_{11}+E_{22}\ge0$.
+
+\emph{Step 2: stress.} Multiply \eqref{eq:hcpedge} by the weight $\omega$ of Lemma~\ref{lem:stress} and sum over the contacts in a fundamental domain of $\Lambda$. By equilibrium the terms containing $w$ cancel, and by \eqref{eq:virial} the result is a positive multiple of $a\tau+bE_{33}$, which is therefore nonnegative. Since $E_{33}\le-\tau$ and $\tau\ge0$,
+\[
+ 0\ \le\ a\tau+bE_{33}\ \le\ (a-b)\tau\ \le\ 0 .
+\]
+Hence $\tau=0$, then $E_{33}=0$, and every term of the weighted sum vanishes: \eqref{eq:hcpedge} is an equality on every contact of positive weight, in particular on every contact between consecutive layers. Moreover the three nonnegative numbers $v^{\mathsf T}Ev$ of Step~1 sum to zero, so they vanish, and $E_{11}=E_{22}=E_{12}=0$.
+
+\emph{Step 3: bars.} On a line of a layer without cavities, $v\cdot w$ is now nondecreasing by \eqref{eq:hcpedge} and periodic, hence constant. Thus $v\cdot(u(x+v)-u(x))=0$ for every contact between consecutive layers and for every contact within a layer $k\not\equiv1\pmod4$.
+
+\emph{Step 4: gluing.} Consider two consecutive layers $j,j+1$, neither of them a cavity layer; this happens for $j\equiv2,3\pmod4$. The slab between them is tiled by regular tetrahedra and octahedra of edge $1$ with vertices in the two layers: a tetrahedron on each centre of one layer and its three contacts in the other, and an octahedron around each position of the third type, formed by its three nearest centres in each layer. All their edges are contacts covered by Step~3. A tetrahedron is infinitesimally rigid, and so is the octahedron by Lemma~\ref{lem:cross}. The octahedron around a position $c'$ shares a triangular face with the tetrahedron on each centre $p$ at horizontal distance $1/\sqrt3$ from $c'$, and for two positions $c',c''$ of the third type at distance $1$ there is such a centre $p$ in one of the two layers adjacent to both. Since the positions of the third type form a triangular lattice, all cells of the slab are linked by chains of cells with common triangular faces. Two infinitesimal rigid motions of $\R^3$ that agree at three non-collinear points coincide, so $u$ is a single infinitesimal rigid motion on the two layers. The slabs with $j=4m+2$ and $j=4m+3$ share a layer; hence $u=\rho_m$ on the layers $4m+2,4m+3,4m+4$ for an infinitesimal rigid motion $\rho_m$.
+
+A centre $x\in K$ of the cavity layer $4m+1$ has three contacts in the layer $4m$ and three in the layer $4m+2$, since those layers are complete; the three contact vectors on either side are linearly independent, so by Step~3, $u(x)=\rho_{m-1}(x)=\rho_m(x)$. The cavity layer contains three non-collinear centres of $K$, so $\rho_{m-1}=\rho_m$. Consequently $u(x)=a+\Omega x$ on $K$ with $\Omega$ skew-symmetric. Then $(E-\Omega)x=a-w(x)$ is bounded on $K$, which forces $E=\Omega$, hence $E=\Omega=0$ and $w$ is constant.
+
+The first-order motions are therefore trivial, and the passage to actual motions is word for word that of Theorem~\ref{thm:strict}.
+\end{proof}
+
+\begin{lemma}[Both fillings are locked]\label{lem:hcplock}
+If the backbone is fixed, the inserted sphere of a cavity in state $B$ and each of the three spheres of a cavity in state $A$ is locked by its contacts with $K$.
+\end{lemma}
+\begin{proof}
+By the first paragraph of the proof of Lemma~\ref{lem:lock} it suffices that the contact vectors positively span $\R^3$, that is, that no $a\ne0$ satisfies $n\cdot a\le0$ for all of them. For the inserted sphere they are $(-e_i,\pm h)$. If $-e_i\cdot a'\pm ha_3\le0$ for all $i$ and both signs, where $a=(a',a_3)$, then $-e_i\cdot a'\le-h|a_3|\le0$ for all $i$; the sum over $i$ is zero, so $e_i\cdot a'=0$ for all $i$, $a'=0$ and $a_3=0$.
+
+For $r_1$, in the notation of the proof of Theorem~\ref{thm:hcpsat}, the contacts with $K$ have the vectors $\pm\hat e^\perp$ (to $b_2,b_3$), $\tfrac{\sqrt3}2\hat e\pm\tfrac12\hat e^\perp$ (to $s_{12},s_{13}$), $\tfrac1{\sqrt3}\hat e\pm h\hat z$ (to $o_1^\pm$) and $(e_l,\pm h)$ for $l=2,3$ (to $q_3^\pm,q_2^\pm$). Let $a=a_1\hat e+a_2\hat e^\perp+a_3\hat z$ have nonpositive product with all of them. The first pair gives $a_2=0$ and the second $a_1\le0$. Since $e_2\cdot\hat e=-1/(2\sqrt3)$, the contacts $(e_2,\pm h)$ give $-a_1/(2\sqrt3)\le-h|a_3|\le0$, so $a_1\ge0$. Hence $a_1=0$ and $a_3=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:hcpperiodic}
+Every periodic $X_\xi$ is saturated, without rattlers, and strictly jammed with respect to each of its period lattices. Every $X_\xi$ is a local limit of such packings.
+\end{corollary}
+\begin{proof}
+As for Corollary~\ref{cor:periodic}: a motion of $X_\xi$ restricts to a motion of $K$, which is trivial by Theorem~\ref{thm:hcpstrict} after passing to the intersection of the period lattice with $\Gamma$; Lemma~\ref{lem:hcplock} then fixes the remaining centres, and saturation is Theorem~\ref{thm:hcpsat}.
+\end{proof}
+
+\subsection{Fluctuations}
+\begin{theorem}[Dimension three]\label{thm:hcpmain}
+Let $L\ge4$, $p\in(0,1)$, let the marks $\xi_{t,m}$ be independent Bernoulli variables of parameter $p$ and $U$ an independent uniform point of a fundamental domain of $\Gamma$. Then $X=X_\xi+U$ is a stationary ergodic packing of unit spheres in $\R^3$ such that every realization is saturated, without rattlers, and a local limit of periodic packings that are strictly jammed with respect to each of their period lattices, while
+\[
+ \Var(N_R)=\frac{4\sqrt2\,\pi}{3}\,\frac{p(1-p)}{L^2}\,R^3+O(R^2),
+\]
+so that $X$ is not hyperuniform. Equivalently $\Var(N_R)/\E N_R\to 2p(1-p)/(2L^2-p)$, which is $1/63$ for $L=4$, $p=\tfrac12$.
+\end{theorem}
+\begin{proof}
+The deterministic statements are Lemma~\ref{lem:hcppack}, Theorem~\ref{thm:hcpsat} and Corollary~\ref{cor:hcpperiodic}; stationarity and ergodicity follow as in Section~6.1. For the variance repeat the proof of Theorem~\ref{thm:var}. A cavity contains three centres in state $A$ and one in state $B$, all within distance $1/\sqrt3$ of its site, so a cavity whose site lies in $B_{R-1}(0)$ contributes the variance $4p(1-p)$, and the number of sites in a ball of radius $r$ is $\tfrac{4\pi}3r^3/(2\sqrt2L^2)+O(r^2)$. The conditional mean is a finite combination of counts of translates of $\Gamma$ in $B_R(0)$; the proof of Lemma~\ref{lem:kendall} applies to any lattice of $\R^3$, the Fourier coefficients now being bounded by $C R^2\norm{k}^{-4}$, which is summable over a three-dimensional lattice, so the variance of the conditional mean is $O(R^2)$. The last statement uses the intensity $(4L^2-2p)/(2\sqrt2L^2)$.
+\end{proof}
+
+\begin{remark}[Why these lattices, and other dimensions]\label{rem:lowdim}
+The mechanism is the same in $D_5$ and in the hexagonal close packing. Both are stacks of copies of a lattice ($D_4$, respectively the triangular lattice) that has three classes of deep holes and in which consecutive layers alternate between two classes. The third class is then free in every layer, at exactly one sphere diameter from the nearest centres of the two adjacent layers, and a sphere placed there displaces the nearest centres of its own layer: eight in $D_5$, three here. In the face-centred cubic packing the layers use all three classes in turn and no such position exists.
+
+An exhaustive computer search for points at distance exactly one diameter from a positively spanning set of centres, and at smaller distance from at least one centre, finds none in the triangular lattice, the face-centred cubic lattice and the body-centred cubic lattice, one class in the hexagonal close packing (the one used here), and further ones in $D_4$ (six spheres exchanged for one) and $A_4$. For $D_4$ the linear-programming test and a void search succeed in the cells tried, but we have not written proofs. We know of no analogue in the plane.
+
+Numerical cross-checks of this section, by the linear program of Remark~\ref{rem:numerics} and a void search, are collected in the directory \texttt{lowdim} of the accompanying repository. They also indicate that denser arrangements are admissible: cavities in every layer of type $B$ at horizontal spacing three pass all tests, while spacing two fails. The largest void found next to a substituted cavity has squared radius $0.66$.
+\end{remark}
+
+\section{Conclusion and scope}
+Theorems~\ref{thm:sat}, \ref{thm:strict}, \ref{thm:infinite}, \ref{thm:var} and \ref{thm:toeplitz}, Lemma~\ref{lem:lock}, Corollary~\ref{cor:periodic}, Proposition~\ref{prop:c0} and the structure-factor calculation of Section~\ref{sec:S} prove Theorem~\ref{thm:main}. Section~\ref{sec:hcp} proves the three-dimensional Theorem~\ref{thm:hcpmain}. Saturated packings of identical spheres in $\R^5$ and in $\R^3$ that are strictly jammed with respect to every period lattice therefore have stationary ergodic thermodynamic limits that are not hyperuniform; in $\R^5$, with $S(k\to0)\approx2.4\times10^{-2}$ for $L=4$, $p=1/2$ in the independent case, and with number variance of order at least $R^9$ for suitably correlated marks. With strict jamming understood through periodic boundary conditions, the form in which it is defined in \cite{CSS2014} and tested in \cite{Donev2004}, this contradicts the original conjecture of \cite{TS2003} in dimensions five and three. Table~\ref{tab:summary} compares the two constructions.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & $D_5$ (Sections 2--6) & hexagonal close packing (Section~\ref{sec:hcp})\\\midrule
+dimension, sphere diameter & $5$, $\sqrt2$ & $3$, $1$\\
+cluster exchanged & $8\to1$, a cross-polytope in a layer & $3\to1$, a triangle in a layer\\
+contacts of the inserted sphere & $16$ & $6$\\
+cavity lattice & $L\Z^5$, $L\ge4$ even & $LT\oplus4h\Z$, $L\ge4$\\
+saturation & Theorem~\ref{thm:sat} & Theorem~\ref{thm:hcpsat}\\
+strict jamming, all period lattices & Theorem~\ref{thm:strict}, Corollary~\ref{cor:periodic} & Theorem~\ref{thm:hcpstrict}, Corollary~\ref{cor:hcpperiodic}\\
+rigidity method & intact contact lines, slices & lines and an equilibrium stress\\
+$\lim\operatorname{Var}(N_R)/R^d$ & $49\kappa_5p(1-p)/L^5$ & $\tfrac{4\sqrt2\pi}{3}p(1-p)/L^2$\\
+$\lim\operatorname{Var}(N_R)/\E N_R$, $L=4$, $p=\tfrac12$ & $49/2034\approx0.024$ & $1/63\approx0.016$\\
+nonperiodic rigidity & Theorem~\ref{thm:infinite}, Proposition~\ref{prop:c0} & not treated\\
+deterministic limit-periodic marks & Theorem~\ref{thm:toeplitz} & not treated\\\bottomrule
+\end{tabular}
+\caption{The two constructions side by side.}
+\label{tab:summary}
+\end{table}
+
+Three limitations should be kept in view. First, the random substitutions are point defects relative to $D_5$, so they do not address the refined defect-free conjecture of \cite{T2021}; they show that some hypothesis beyond saturation is necessary. The deterministic example of Section~\ref{sec:toeplitz} has no isolated irregularity and is still not hyperuniform, but whether it is defect-free cannot be decided without a definition (Remark~\ref{rem:toeplitz}). Second, for nonperiodic realizations we prove finite-support rigidity (Theorem~\ref{thm:infinite}) and first-order rigidity against corrections vanishing at infinity (Proposition~\ref{prop:c0}), but not a nonlinear statement for infinitely supported corrections, nor uniform stability, which is known for $D_5$ itself \cite{BBC1998}. By Remark~\ref{rem:limits}, bounded infinitely supported corrections cannot be excluded for any packing, the perfect lattice $D_5$ included, and by Remark~\ref{rem:LR} the random packing is not strictly jammed in the non-mechanical sense of \cite{LR2025}. Third, the constructions rely on exact contact geometry: in $D_5$ the inserted sphere touches sixteen backbone spheres, in the hexagonal close packing six. We have no analogue in dimension two, and the statements about nonperiodic realizations and about deterministic limit-periodic marks are proved here only for $D_5$.
 
 \begin{thebibliography}{99}
 \bibitem{BBC1998} Andr\'as Bezdek, K\'aroly Bezdek, and Robert Connelly. \href{https://doi.org/10.1007/PL00009374}{Finite and uniform stability of sphere packings}. \emph{Discrete \& Computational Geometry}, 20:111--130, 1998.

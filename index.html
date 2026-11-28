@@ -135,7 +135,7 @@ footer{padding:var(--gap) 0 56px; color:var(--faint); font-size:13.5px}
 
 <nav><div class="wide">
   <a class="brand" href="#top">D5 jamming</a>
-  <div class="links"><a href="#question">Question</a><a href="#construction">Construction</a><a href="#proved">What is proved</a><a href="#fluctuations">Fluctuations</a><a href="#scope">Scope</a><a class="keep" href="#paper">Paper</a></div>
+  <div class="links"><a href="#question">Question</a><a href="#construction">Construction</a><a href="#proved">What is proved</a><a href="#fluctuations">Fluctuations</a><a href="#three">Three dimensions</a><a href="#scope">Scope</a><a class="keep" href="#paper">Paper</a></div>
   <button class="iconbtn" id="theme" aria-label="Switch between light and dark">◐</button>
 </div></nav>
 
@@ -178,7 +178,7 @@ footer{padding:var(--gap) 0 56px; color:var(--faint); font-size:13.5px}
       <div class="num"><b>8<i>→</i>1</b><span>spheres per substitution. Seven are lost each time, at random.</span></div>
       <div class="num"><b>16</b><span>lattice spheres touch the inserted one and hold it in place.</span></div>
       <div class="num"><b>0.024</b><span>structure factor as k → 0, for L = 4 and p = ½. Hyperuniform means 0.</span></div>
-      <div class="num"><b>d<small> = </small>5</b><span>is where this works. Dimensions two and three stay open.</span></div>
+      <div class="num"><b>d<small> = </small>5<i>,</i>3</b><span>D₅ first; the same idea in hcp, the usual 3D crystal, is shown further down.</span></div>
     </div>
   </div>
 </section>
@@ -240,6 +240,38 @@ footer{padding:var(--gap) 0 56px; color:var(--faint); font-size:13.5px}
   </div>
 </section>
 
+<section id="three">
+  <div class="col">
+    <div class="kicker">Three dimensions</div>
+    <h2 class="reveal">The same swap works in hcp.</h2>
+    <p class="sub reveal">The hexagonal close packing stacks triangular layers as ABAB, so the third position C is free in every layer. A sphere placed there overlaps three spheres of its own layer and touches exactly three above and three below. Remove the three, keep the one.</p>
+  </div>
+  <div class="wide fig split reveal">
+    <div class="stage" id="stage3">
+      <div class="paper">
+        <div class="cmp" tabindex="0" aria-label="Move across the image to compare the hexagonal close packing with the substituted packing">
+          <img src="assets/hcp_lattice.webp" alt="Two layers of the hexagonal close packing; nine triangles of darker spheres mark the cavities" width="2400" height="1350" loading="lazy">
+          <div class="over"><img src="assets/hcp_subst.webp" alt="The same two layers after substitution: four of the nine triangles are replaced by single red spheres" width="2400" height="1350" loading="lazy"></div>
+          <div class="bar"></div><div class="knob"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5 3 10l4 5M13 5l4 5-4 5"/></svg></div>
+          <span class="tag l">hcp</span><span class="tag r">3 → 1 substitution</span>
+        </div>
+      </div>
+      <p class="cap">A real three-dimensional picture, not a section: every sphere has the same radius. A complete A layer and the cavity layer above it; the layer on top is left out so the cavities show.</p>
+    </div>
+    <div class="side">
+      <div class="pair">
+        <figure><div class="paper"><img src="assets/hcp_cage_three.webp" alt="Three dark spheres of one layer, between three grey spheres above and three below" width="900" height="760" loading="lazy"></div><figcaption><b>State A.</b> Three spheres of the layer.</figcaption></figure>
+        <figure><div class="paper"><img src="assets/hcp_cage_one.webp" alt="One red sphere held between three grey spheres above and three below" width="900" height="760" loading="lazy"></div><figcaption><b>State B.</b> One sphere, six contacts.</figcaption></figure>
+      </div>
+      <div class="nums">
+        <div class="num"><b>3<i>→</i>1</b><span>spheres per swap; two are lost each time.</span></div>
+        <div class="num"><b>1/63</b><span>variance per sphere, Var/E N, for L = 4 and p = ½. Hyperuniform means 0.</span></div>
+      </div>
+      <p class="cap">Section 7 of the paper proves saturation and strict jamming for every period lattice, using an explicit equilibrium stress in place of the contact lines used for D₅. Two-dimensional analogues do not exist in the triangular lattice.</p>
+    </div>
+  </div>
+</section>
+
 <section id="scope">
   <div class="wide split even">
     <div>
@@ -248,10 +280,10 @@ footer{padding:var(--gap) 0 56px; color:var(--faint); font-size:13.5px}
       <p class="sub reveal">The result is narrower than its headline. These are the boundaries.</p>
     </div>
     <ul class="list reveal">
-      <li><b>It contradicts the 2003 statement in dimension five</b>, with strict jamming understood through periodic boundary conditions.</li>
+      <li><b>It contradicts the 2003 statement in dimensions five and three</b>, with strict jamming understood through periodic boundary conditions. The three-dimensional case, a three-for-one swap in the hexagonal close packing, is Section 7 of the paper.</li>
       <li><b>It does not contradict the refined conjecture.</b> Torquato's 2021 version asks for defect-free packings, and these substitutions are point defects.</li>
       <li><b>Infinite, non-periodic packings</b> are shown rigid against finitely supported motions, and to first order against motions that vanish at infinity. Nothing stronger is claimed.</li>
-      <li><b>Dimensions two and three are untouched.</b> The swap relies on the exact contact geometry of D₅.</li>
+      <li><b>Dimension two is untouched.</b> An exhaustive search finds no such swap in the triangular lattice.</li>
       <li><b>Status: preprint,</b> not yet peer reviewed. The proofs are cross-checked numerically on small cells; the scripts are in the repository.</li>
     </ul>
   </div>
@@ -271,7 +303,7 @@ footer{padding:var(--gap) 0 56px; color:var(--faint); font-size:13.5px}
       </div>
     </div>
 <pre id="bib">@misc{chen2026d5jamming,
-  title  = {Saturated, Strictly Jammed Periodic Approximants with a Non-Hyperuniform Random Limit in Dimension Five},
+  title  = {Saturated, Strictly Jammed Periodic Approximants with a Non-Hyperuniform Random Limit in Dimensions Three and Five},
   author = {Chen, Yihao},
   year   = {2026},
   note   = {Preprint}
@@ -303,6 +335,19 @@ cmps.forEach(c => {
 });
 cmps[0].addEventListener("keydown", e => { const d = e.key === "ArrowLeft" ? -4 : e.key === "ArrowRight" ? 4 : 0; if (d) { setPos((+st.dataset.pos || 50) + d); e.preventDefault(); } });
 setPos(50);
+/* second compare: the three-dimensional construction */
+(function(){
+  const s3 = $("#stage3"); if (!s3) return;
+  const cs = $$("#stage3 .cmp");
+  const set = p => { p = Math.max(0, Math.min(100, p)); cs.forEach(c => c.style.setProperty("--pos", p + "%")); s3.dataset.pos = p; };
+  cs.forEach(c => {
+    const from = e => { const r = c.getBoundingClientRect(); s3.classList.remove("anim"); set((e.clientX - r.left) / r.width * 100); };
+    c.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || e.buttons) from(e); });
+    c.addEventListener("pointerdown", from);
+    c.addEventListener("keydown", e => { const d = e.key === "ArrowLeft" ? -4 : e.key === "ArrowRight" ? 4 : 0; if (d) { set((+s3.dataset.pos || 50) + d); e.preventDefault(); } });
+  });
+  set(50);
+})();
 if (!reduce) { let played = false; new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !played) { played = true; o.disconnect(); st.classList.add("anim");
   [[600, 22], [1300, 74], [2000, 50]].forEach(([t, p]) => setTimeout(() => { if (st.classList.contains("anim")) setPos(p); }, t)); } }, {threshold:.4}).observe(st); }
 
