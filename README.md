@@ -4,7 +4,7 @@ Sources for **Saturated, Strictly Jammed Periodic Approximants with a Non-Hyperu
 
 Yihao Chen, College of Engineering, Peking University
 
-- Paper (LaTeX source): [d5_jamming.tex](d5_jamming.tex) — compiled PDF to be added
+- Paper (PDF): [d5_jamming.pdf](d5_jamming.pdf); LaTeX source: [d5_jamming.tex](d5_jamming.tex)
 - arXiv: link to be added
 - Numerical cross-checks: [check_finite.py](check_finite.py), [check_jamming_lp.py](check_jamming_lp.py), [check_bar_nullity.py](check_bar_nullity.py)
 - Research notes, revision log and prior-art search (Chinese): [NOTES.zh.md](NOTES.zh.md)

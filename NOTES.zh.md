@@ -4,14 +4,14 @@
 
 ## 文件
 - `d5_jamming.tex`：英文论文源文件，自带参考文献；无外部图片或 BibTeX 依赖。**2026-11-28 审查后已重写**（见“修订记录”）。
-- PDF：修订后的 `.tex` 尚未编译（修订环境没有 LaTeX），仓库中暂不包含 PDF；修订前的旧 PDF 与 zip 不纳入版本库。
+- `d5_jamming.pdf`：由修订后的 `.tex` 用 pdfLaTeX（WSL，TeX Live 2022）实际编译得到，13 页。修订前的旧 PDF 只保留在本地的旧 zip 中，不纳入版本库。
 - `D5Jamming.lean`：Lean 4 + mathlib 部分形式化代码，**未经 Lean 编译验证**，且只覆盖 L = 8 这一实例；论文正文不再引用它。
 - `check_finite.py` 和 `finite_checks.txt`：精确整数有限检查（模 L 证书，L = 4, 6, 8, 10, 12）及实际输出。
 - `check_jamming_lp.py`：一阶严格堵塞的线性规划检验（含应变、tr E ≤ 0）以及最小球心距、最大空洞的数值搜索。需要 numpy、scipy。
 - `check_bar_nullity.py`：完整接触线杆系刚度矩阵的零空间维数（应为 5，仅平移）。需要 numpy、scipy。
 
 ## 编译
-TeX：`pdflatex d5_jamming.tex` 两次，或者 `latexmk -pdf d5_jamming.tex`。重写后的 `.tex` 只做过引用、环境配对等静态检查，**尚未实际编译**。
+TeX：`pdflatex d5_jamming.tex` 两次，或者 `latexmk -pdf d5_jamming.tex`。重写后的 `.tex` 已于 2026-11-28 实际编译通过：无错误、无未定义引用、无 overfull/underfull 警告。
 
 Lean：先安装 Lean 4 / elan，并进入一个已配置 mathlib 的项目（参考 https://leanprover-community.github.io/get_started.html 的安装流程）。将 `D5Jamming.lean` 放在项目根目录，运行：
 
@@ -65,7 +65,7 @@ python check_bar_nullity.py 8 8             # 约 4 分钟
 - 注明 D_d (d ≥ 3) 的 uniform stability 已知（Bezdek–Bezdek–Connelly 1998，仅据摘要）。
 
 ## 还未完成
-- 重新编译 PDF 并通读排版；重新打包 zip。
+- 人工通读新 PDF 的排版与内容。
 - Lean 文件的编译与扩展。
 - 无限支撑、非周期集体运动的非线性刚性，以及 Bezdek–Bezdek–Connelly 意义下的 uniform stability。
 - 二维、三维的类似构造。
