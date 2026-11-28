@@ -1,0 +1,352 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small $D_5$ random substitution}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\title{Saturated, Strictly Jammed Periodic Approximants\\
+with a Non-Hyperuniform Random Limit in Dimension Five}
+\author{Yihao Chen\\[2pt]
+{\normalsize College of Engineering, Peking University}}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit eight-to-one substitution of congruent spheres in the root lattice $D_5$. For any even $L\ge4$, a periodic common backbone supports either eight original lattice centers or one new center in each cavity of the cavity lattice $L\Z^5$. Every choice of substitutions is a saturated packing without rattlers, and every periodic choice is strictly jammed with respect to each of its period lattices, including cell strains of nonincreasing volume. The proof uses intact contact lines to eliminate macroscopic strain and intersecting four-dimensional lattice slices to eliminate internal velocities. Independent substitutions with probability $p$, followed by a uniform random translation, yield a stationary ergodic packing whose number variance in a ball of radius $R$ is $cR^5+O(R^4)$ with the explicit constant $c=49\kappa_5p(1-p)/L^5>0$, so the packing is not hyperuniform; correlated substitutions even give variance of order $R^9$. A fixed-particle-number periodic ensemble has the positive limiting small-wavevector structure factor $49p(1-p)/(L^5/2-7p)$, approximately $0.024$ for $L=4$, $p=1/2$. Under the periodic-boundary notion of strict jamming this is a counterexample, in dimension five, to the original Torquato--Stillinger conjecture that strictly jammed saturated packings of identical spheres are hyperuniform. It shows rigorously that saturation does not exclude all point defects, in agreement with the later ``defect-free'' refinement of the conjecture, to which the construction is not a counterexample. For nonperiodic assignments we prove rigidity against affine-at-infinity motions with finitely supported corrections, and first-order rigidity against all corrections that vanish at infinity; the role of the admissible motions at infinity is discussed separately.
+\end{abstract}
+\noindent\textbf{Keywords:} sphere packing; strict jamming; saturation; hyperuniformity; root lattice; rigidity; thermodynamic limit.
+
+\section{Question and scope}
+Torquato and Stillinger conjectured that any strictly jammed saturated infinite packing of identical spheres is hyperuniform \cite{T2018rep,T2018,TS2003}. In a stationary point process $X\subset\R^d$, let $N_R=\#(X\cap B_R(0))$, where $B_R$ is the Euclidean ball of radius $R$. Hyperuniformity means
+\begin{equation}\label{eq:HU}
+  \lim_{R\to\infty}\frac{\Var(N_R)}{R^d}=0.
+\end{equation}
+Here all spheres have diameter $\sqrt{2}$. A packing has mutual center distances at least $\sqrt{2}$, and it is saturated when every point in $\R^d$ is at distance strictly less than $\sqrt{2}$ from some center. Equality would allow insertion of a further sphere.
+
+The saturation hypothesis removes the obvious obstruction. Randomly deleting a finite fraction of the spheres of a strictly jammed lattice packing, while avoiding the small vacancy clusters that would unjam it, leaves a packing that is still strictly jammed but no longer hyperuniform \cite{SST2003,T2018rep}; more generally, uncorrelated point defects degrade hyperuniformity in proportion to their concentration \cite{KT2018}. Such vacancy-riddled packings are not saturated. Numerical studies of maximally random jammed packings in dimensions three to five support hyperuniformity of those disordered states \cite{MJT2023}; they do not bear on defective crystals. Torquato later observed that ``the saturation condition may not prohibit all defect types'' \cite{T2021}, naming dislocations as a possibility, and proposed the refined statement that any strictly jammed infinite packing of identical spheres that is defect-free is hyperuniform. We are not aware of an explicit packing in the literature that is proved to be saturated, strictly jammed and non-hyperuniform. This paper supplies one in dimension five. It is a random arrangement of point defects in a crystal: a cluster of eight spheres of $D_5$ is replaced by a single sphere, in such a way that neither saturation nor strict jamming is lost. The construction therefore shows rigorously that the saturation hypothesis of the original conjecture is insufficient in $\R^5$. It is consistent with the refined conjecture of \cite{T2021}, because the substitutions are defects relative to $D_5$; no counterexample to the refined statement is claimed. The physically most relevant dimensions two and three are not addressed and remain open.
+
+\begin{definition}[Periodic strict jamming]\label{def:strict}
+For a periodic packing with full-rank period lattice $\Lambda$, allow continuous motions of its finitely many labeled center representatives and of the lattice, starting from the given configuration. At time $t$ the lattice is $F_t\Lambda$, where $F_0=I$, $\det F_t>0$ and $\det F_t\le1$. All distances between distinct periodic images must remain at least $\sqrt{2}$. The packing is strictly jammed with respect to $\Lambda$ if no such motion can leave the initial configuration modulo a common Euclidean isometry. We use the fixed-label local definition; nontrivial continuous motions cannot start from an isolated configuration modulo isometries.
+\end{definition}
+This is strict jamming with respect to a period lattice in the sense of \cite{CSS2014}; a packing that has this property for every one of its period lattices is called consistently strictly jammed there. The periodic formulation with a deforming lattice is that of \cite{DonevJAP}, where it is pointed out that the outcome can depend on the choice of unit cell; this is why all period lattices are treated here. It is also the notion tested in practice by the linear-programming algorithm of \cite{Donev2004}. The conjecture concerns infinite packings, for which we are not aware of a standard definition of strict jamming; a tentative one for stationary point processes \cite{LR2025} is of a different nature and is discussed in Remark~\ref{rem:LR}. We therefore prove three explicit properties for a nonperiodic realization: it is a local limit of consistently strictly jammed periodic packings; it admits no nontrivial affine-at-infinity motion with a finitely supported correction; and it has no nontrivial first-order motion whose nonaffine part vanishes at infinity. Section~\ref{sec:infinite} explains why no boundary-condition-free notion that admits arbitrary bounded corrections can be satisfied by any packing, including $D_5$ itself.
+
+\begin{theorem}[Main result]\label{thm:main}
+Let $L\ge4$ be an even integer and $p\in(0,1)$. There is a stationary, ergodic random packing $X$ in $\R^5$ with diameter $\sqrt{2}$, obtained by a uniform random translation of the packings $X_\xi$ defined in Section~\ref{sec:geometry} with independent marks, such that:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Every realization $X_\xi$ is saturated, without rattlers, and admits no nontrivial finite-support motion. More generally, no motion with a fixed finite support of nonaffine corrections and a non-volume-increasing affine part at infinity can start from it, and it has no nontrivial first-order motion with non-volume-increasing affine part and nonaffine part vanishing at infinity.
+\item Every periodic assignment of the substitutions is strictly jammed with respect to each of its period lattices. Every infinite assignment is a local limit of such periodic packings.
+\item With $\kappa_5=8\pi^2/15$ the volume of the unit ball,
+\begin{equation}\label{eq:mainvar}
+\Var(N_R)=\frac{49\kappa_5p(1-p)}{L^5}\,R^5+O(R^4)\qquad(R\to\infty).
+\end{equation}
+In particular $X$ is not hyperuniform.
+\item In a sequence of periodic ensembles with fixed particle number in each cell, the mean structure factor at the smallest positive axial wavevector tends to
+\begin{equation}\label{eq:mainS}
+ \frac{49p(1-p)}{L^5/2-7p}>0.
+\end{equation}
+\end{enumerate}
+Statements \textup{(i)} and \textup{(ii)} hold for every assignment, random or not; in particular they hold for every stationary ergodic field of marks, and suitable correlated fields give $\Var(N_R)\ge cR^9$ (Remark~\ref{rem:fields}).
+\end{theorem}
+For $L=4$ and $p=1/2$ the limit \eqref{eq:mainS} equals $49/2034\approx2.41\times10^{-2}$; for $L=8$ it equals $49/65522\approx7.48\times10^{-4}$.
+
+\section{Exact geometry of the substitution}\label{sec:geometry}
+Let $e_1,\ldots,e_5$ denote the standard basis and set
+\begin{align*}
+D_5&=\{x\in\Z^5: x_1+\cdots+x_5\equiv0\pmod2\},\\
+\mathcal V&=\{\pm e_i\pm e_j:1\le i<j\le5\},\\
+H&=\{(b_1,b_2,b_3,b_4,0): b_i\in\{0,1\},\ \textstyle\sum_i b_i\equiv0\pmod2\},\\
+c&=(1/2,1/2,1/2,1/2,0).
+\end{align*}
+The minimum nonzero length in $D_5$ is $\sqrt2$: a vector with squared length $1$ has odd coordinate sum, and the vectors in $\mathcal V$ have squared length $2$. There are eight points in $H$. Fix an even integer $L\ge4$; then $L\Z^5\subset D_5$. For $z\in\Z^5$ define
+\begin{align*}
+H_z&=Lz+H,\quad c_z=Lz+c,\\
+K&=D_5\setminus\bigcup_z H_z,\\
+X_\xi&=K\ \cup\!\bigcup_{\xi_z=0}H_z\ \cup\!\bigcup_{\xi_z=1}\{c_z\},
+\qquad \xi\in\{0,1\}^{\Z^5}.
+\end{align*}
+The backbone $K$ is $L\Z^5$-periodic. In state $A$ ($\xi_z=0$) the cavity contains eight centers, and in state $B$ ($\xi_z=1$) it contains one. The difference is seven centers per substitution. The densest choice is $L=4$; the conditions $L$ even and $L\ge4$ are exactly what the arguments below use.
+
+\begin{remark}[Layer picture]
+The lattice $D_5$ is a stack of translates of $D_4$ in the hyperplanes $x_5=k$, $k\in\Z$. The set $H$ consists of the eight points of the layer $x_5=0$ nearest to $c$, which form a regular cross-polytope, and $c$ is a deep hole of that layer. It lies in a coset of $D_4$ used neither by the layer $x_5=0$ nor by the layers $x_5=\pm1$, which is why a sphere at $c$ exactly touches the adjacent layers. The same cosets govern the layered packings with the density of $D_5$ described in \cite{CS1995}, in which whole layers are shifted; further packings of that density are constructed in \cite{CR2024}. Here, by contrast, a single cross-polytope is exchanged for one sphere and the density changes.
+\end{remark}
+
+\begin{lemma}[Nonoverlap]\label{lem:packing}
+Every $X_\xi$ is a packing.
+\end{lemma}
+\begin{proof}
+All lattice centers are mutually separated by at least $\sqrt2$. For $x\in D_5\setminus H$,
+\[
+\norm{x-c}^2=\sum_{i=1}^4(x_i-1/2)^2+x_5^2.
+\]
+If $x_5\ne0$, the sum is at least $1+1=2$. If $x_5=0$, one of the first four coordinates must lie outside $\{0,1\}$, because otherwise the parity constraint forces $x\in H$. The squared distance is then at least $9/4+3/4=3$. The only lattice points forbidden by $c$ are exactly $H$, all at distance $1$ from $c$. Translating this argument proves nonoverlap between new centers and every retained lattice center. Distinct new centers are at least $L\ge4$ apart.
+\end{proof}
+
+\section{Saturation, including all mixed configurations}
+\begin{lemma}[Nearest-lattice-point bound]\label{lem:nearest}
+For any $y\in\R^5$, select a nearest point $r\in D_5$ and write $u=y-r$. Then
+\begin{equation}\label{eq:vor}
+ |u_i|+|u_j|\le1\ (i\ne j),\qquad q:=\norm{u}^2\le5/4.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The nearest point exists by local finiteness and nonemptiness. Since $r+v\in D_5$ for $v\in\mathcal V$, $\norm{u}^2\le\norm{u-v}^2$, or $u\cdot v\le1$. Choosing signs proves the pair bound. Let $s=\max_i|u_i|$. If $s\le1/2$, $q\le5s^2\le5/4$. Otherwise $s\le1$ and $q\le s^2+4(1-s)^2\le5/4$, since the convex quadratic on $[1/2,1]$ is bounded above by the maximum of its endpoint values.
+\end{proof}
+
+\begin{theorem}[Saturation]\label{thm:sat}
+Every $X_\xi$ is saturated.
+\end{theorem}
+\begin{proof}
+Suppose $y$ is an admissible insertion center. By Lemma~\ref{lem:nearest}, its nearest original lattice point $r$ must be absent, since otherwise $\norm{y-r}^2\le5/4<2$. Thus $r\in H_z$ with $\xi_z=1$. Translate by $-Lz$ and reflect each of the first four coordinates for which $r_i=1$ by $x_i\mapsto1-x_i$. The number of reflections is even, so the parity lattice is preserved. Each reflection permutes the residues $\{0,1\}$ modulo $L$, so the hole pattern is also preserved (the index pattern may be relabeled), the cavity center is fixed, and $r$ becomes $0$. Work in these coordinates; $u=y$.
+
+Every $v=\pm e_i\pm e_5$ for $1\le i\le4$ belongs to $K$, because its fifth coordinate is $\pm1\not\equiv0\pmod L$. Since $y$ must be separated from each such center,
+\begin{equation}\label{eq:mineq}
+ q\ge 2(m+t),\qquad m=\max_{1\le i\le4}|u_i|,\quad t=|u_5|.
+\end{equation}
+If $m>1/2$, the other three absolute coordinates are at most $1-m$ by \eqref{eq:vor}, so
+\[
+ q-2(m+t)\le4(m-1)^2-1+t^2-2t<0.
+\]
+Here $1/2<m\le1$ and $0\le t\le1$. This contradicts \eqref{eq:mineq}.
+
+If $m\le1/2$, then
+\[
+ 2(m+t)\le q\le4m^2+t^2\le2m+2t.
+\]
+All inequalities are equalities. Because $2t-t^2\ge0$ and $2m-4m^2\ge0$, equality forces $t=0$ and $m\in\{0,1/2\}$. When $m=0$, $u=0$, whose distance to $c$ is $1$. When $m=1/2$, equality in the sum bound forces all four absolute coordinates to equal $1/2$. If any $u_i=-1/2$, choose a distinct $j\le4$ and a root $v=-e_i+\operatorname{sgn}(u_j)e_j$. This point is in $K$ (one of its first four coordinates is $-1$, whose residue $L-1$ modulo $L$ is outside $\{0,1\}$ because $L\ge3$), and $u\cdot v=1$. Consequently $\norm{u-v}^2=1+2-2=1<2$. If there are no negative coordinates, $u=c$ itself. Both cases contradict the insertion assumption. Thus no insertion is possible.
+\end{proof}
+\begin{remark}
+The saturation proof uses only the common backbone and the center of the one modified cavity selected by the nearest-point argument. It is therefore uniform over arbitrary, even nonperiodic, assignments of the other cavities. The strict inequalities exclude marginal insertion sites as well as open voids.
+\end{remark}
+
+\section{Strict rigidity of the common backbone}\label{sec:rigid}
+\subsection{Intact contact lines eliminate strain}
+Call a coordinate of a lattice point \emph{safe} if its residue modulo $L$ is outside $\{0,1\}$ for coordinates $1$ through $4$, or nonzero for coordinate $5$. Safe residues exist for every coordinate because $L\ge3$. A point of $D_5$ lies in $K$ if and only if it has at least one safe coordinate. Fixing any safe coordinate value yields an entire four-dimensional parity-lattice slice inside $K$.
+
+Let $M=Ln$, $n\ge1$, and consider a first-order motion of $K$ with period lattice $M\Z^5$. After removing infinitesimal rotation, write the velocity as
+\[
+ u(x)=Ex+w(x),\qquad E=E^{\mathsf T},\quad w(x+Mz)=w(x),\quad\tr E\le0.
+\]
+For each retained contact $x,x+v$ with $v\in\mathcal V$, the nonoverlap inequality is
+\begin{equation}\label{eq:edge}
+ v^{\mathsf T}Ev+v\cdot(w(x+v)-w(x))\ge0.
+\end{equation}
+Every root direction has an intact contact line: fix a safe value of some coordinate outside its two-coordinate support and choose remaining coordinates satisfying parity. Summing \eqref{eq:edge} along $M$ steps on this line telescopes the periodic part, yielding $v^{\mathsf T}Ev\ge0$. In particular,
+\[
+ E_{ii}+E_{jj}\pm2E_{ij}\ge0\quad(i<j).
+\]
+Summing the twenty inequalities gives $8\tr E\ge0$. Since $\tr E\le0$, all twenty left sides vanish. Their differences give $E_{ij}=0$ for $i\ne j$, and their sums give $E_{ii}+E_{jj}=0$ for every distinct pair. Using any triple yields zero diagonal. Hence $E=0$.
+
+Now \eqref{eq:edge} implies that the projection of $w$ onto $v$ is nondecreasing along each intact line. Periodicity makes it constant. Thus on every edge lying in an intact line,
+\begin{equation}\label{eq:bar}
+ v\cdot(w(x+v)-w(x))=0.
+\end{equation}
+In particular, all tangential contacts in every safe slice satisfy \eqref{eq:bar}.
+
+\subsection{Safe slices are tangentially rigid}\label{sec:slices}
+\begin{lemma}[Cross-polytope rigidity]\label{lem:cross}
+For $d\ge3$, consider the bar framework on the vertices $\{\pm e_1,\ldots,\pm e_d\}$ in $\R^d$. Join every pair of distinct nonantipodal vertices. The framework is infinitesimally rigid.
+\end{lemma}
+\begin{proof}
+Write the velocity at $s e_i$, $s=\pm1$, as $a_i+s b_i$. For $i\ne j$, expand
+\[
+ (s e_i-t e_j)\cdot(a_i-a_j+s b_i-t b_j)=0
+\]
+for all $s,t\in\{\pm1\}$. The four sign coefficients give
+\begin{align*}
+ (a_i-a_j)_i&=(a_i-a_j)_j=0,\\
+ (b_i)_i+(b_j)_j&=0,\qquad (b_i)_j+(b_j)_i=0.
+\end{align*}
+For each coordinate $k$, taking the pair $k,i$ shows $(a_i)_k=(a_k)_k$ for all $i$. Thus all $a_i$ equal a vector $a$. Three distinct indices show $(b_i)_i=0$ for all $i$. The matrix $\Omega$ whose $i$th column is $b_i$ is skew-symmetric. Hence the velocities are precisely the infinitesimal rigid motion $a+\Omega x$.
+\end{proof}
+
+In a safe slice, project the velocities onto its four-dimensional tangent space; no constraint on the normal component is inferred at this step. Each unit four-cube contains eight parity-compatible vertices. Relative to its center, they form four antipodal pairs of unit vectors: two distinct nonantipodal vectors have Hamming distance two and dot product zero. They are an orthogonal image of $\{\pm e_1,\ldots,\pm e_4\}$, and the nonantipodal pairs are exactly contacts. Lemma~\ref{lem:cross} makes each projected cell motion rigid.
+
+Adjacent cubes share four parity-compatible vertices on their common three-dimensional face. These vertices are affinely independent (a tetrahedron of the three-cube). Two infinitesimal rigid motions agreeing on those vertices have a difference $a+\Omega x$ with a skew-symmetric $4\times4$ matrix $\Omega$ annihilating three independent vectors. Its rank is at most one and, being even, must be zero. Then $a=0$. Face connectivity propagates a single tangential rigid motion $a+\Omega x$ throughout the slice; this step uses only \eqref{eq:bar}, not periodicity. Periodicity in each tangent coordinate then forces the skew part to vanish. Thus all tangential velocity components are constant on each safe slice.
+
+\subsection{Intersections lock every velocity component}\label{sec:lock}
+Fix a component $j$. Every safe slice with normal index $k\ne j$ has constant $w_j$. Any two such slices with distinct normals intersect: prescribe the two safe integer coordinates and choose the remaining coordinates to satisfy parity. Their constants must agree. For parallel slices choose a third normal index $\ell\notin\{j,k\}$ and a safe value, and compare through that slice. Thus there is a global constant $C_j$ such that $w_j(x)=C_j$ whenever $x$ has a safe coordinate other than $j$. All points with at least two safe coordinates already satisfy $w(x)=C=(C_1,\ldots,C_5)$.
+
+It remains to handle a point $x$ having exactly one safe coordinate $j$. All components except $j$ are already fixed. We find an intact line through $x$ with direction containing $e_j$ and a second coordinate:
+\begin{itemize}[leftmargin=*]
+\item If $j\le4$, take $v=e_j+e_5$. The fifth coordinate starts with residue zero and can again have residue zero only after a multiple of $L$ steps; at those steps the $j$th coordinate retains its original safe residue. The entire line is intact. Among $L$ consecutive steps, at most one has an unsafe fifth coordinate and at most two have an unsafe $j$th coordinate; since $L\ge4$, some point has both safe.
+\item If $j=5$, put $s=x_5\bmod L\ne0$ and choose $i\le4$ with $b=x_i\bmod L\in\{0,1\}$. For $v=e_5\pm e_i$, the only step residue that makes the fifth coordinate unsafe is $-s$ modulo $L$. The two candidate residues of the $i$th coordinate there are $b-s$ and $b+s$. They cannot both be in $\{0,1\}$: neither can equal $b$ when $s\ne0$, and both equaling $1-b$ would require $2(1-2b)\equiv0\pmod L$, that is $L\mid2$, impossible. Choose the sign yielding a safe residue. This line is intact, and the same count of at most three excluded step residues among $L\ge4$ guarantees a point with two safe coordinates.
+\end{itemize}
+At such a point $y=x+kv$, $w(y)=C$. Equation~\eqref{eq:bar} telescopes from $x$ to $y$, so $v\cdot(w(x)-C)=0$. Only component $j$ could be nonzero and $v_j=1$, hence $w_j(x)=C_j$. This finishes the proof that $w$ is a translation on all of $K$.
+
+\subsection{From infinitesimal to actual strict jamming}
+\begin{theorem}[Periodic strict jamming of $K$]\label{thm:strict}
+The backbone $K$ is strictly jammed under Definition~\ref{def:strict} with respect to $M\Z^5$ for every $M=Ln$, and with respect to every full-rank sublattice of $L\Z^5$.
+\end{theorem}
+\begin{proof}
+The preceding argument proves that, after removing rotation and translation, the finite set of center and cell variables has no nonzero feasible first-order direction. To exclude even nondifferentiable or higher-order motions, suppose distinct feasible configurations approach the initial one modulo rigid motions. Choose a local gauge using the polar decomposition of the cell map ($F$ symmetric positive definite near $I$) and fix one center's nonaffine translation. Normalize the differences of the remaining finitely many configuration variables by their Euclidean norm. A convergent subsequence has a unit limit. Dividing each smooth contact inequality and the determinant inequality by that norm and taking limits yields exactly \eqref{eq:edge} and $\tr E\le0$. This contradicts the zero first-order cone in the gauge. The initial configuration is locally isolated, so continuity excludes any nontrivial motion starting there.
+
+Any full-rank sublattice $\Lambda$ of $L\Z^5$ has finite index and contains $M\Z^5$ for some multiple $M$ of $L$. A $\Lambda$-periodic motion is also $M\Z^5$-periodic with the same affine map, and is therefore trivial.
+\end{proof}
+\begin{remark}
+The backbone itself is not saturated. It is used only as a common rigid subset. Saturation is a property of the filled packings from Theorem~\ref{thm:sat}.
+\end{remark}
+\begin{remark}[Numerical cross-checks]\label{rem:numerics}
+The following computations are independent sanity checks and are not used in any proof; the scripts accompany the paper. For $L=M=4$ we solved the linear program of the type used in \cite{Donev2004}, with the symmetric strain and all periodic displacements as unknowns, the constraint $\tr E\le0$, and one center pinned: for the backbone and for the packing with every cavity in state $B$ the feasible cone is trivial, while the same program correctly reports unjamming for the excluded value $L=2$. For $(L,M)=(4,4),(4,8),(8,8)$ the bar framework consisting of the edges on intact contact lines has a null space of dimension exactly five. A random search for the largest void in filled packings with $L=4$ and $L=8$ found radii at most $1.26<\sqrt2$.
+\end{remark}
+
+\section{Filled packings and infinite boundary conditions}\label{sec:infinite}
+\begin{lemma}[Both fillings are locked]\label{lem:lock}
+If the common backbone is fixed, every sphere in either filling is locally immobile, with no rattlers or collective filling motions.
+\end{lemma}
+\begin{proof}
+A sphere whose center is $r$ and whose fixed contact vectors $v_i$ positively span $\R^5$ is locked. Indeed, an admissible center displacement $h$ satisfies $v_i\cdot h\le\norm{h}^2/2$. A sequence of nonzero admissible $h$ tending to zero would give a unit limit direction $a$ with $v_i\cdot a\le0$ for all $i$, impossible under positive spanning.
+
+For each restored lattice center $r\in H_z$, the contacts $r\pm e_i\pm e_5$ lie in $K$; their relative vectors are centrally symmetric and span $\R^5$. For a new center $c_z$, the sixteen contacts are
+\[
+ Lz+(b_1,b_2,b_3,b_4,\pm1),\quad b_i\in\{0,1\},\quad \textstyle\sum b_i\equiv1\pmod2.
+\]
+Each has squared distance two from $c_z$ and belongs to $K$. Relative vectors are centrally symmetric: flipping all four bits preserves odd parity, and the fifth sign may also be flipped. Subtracting vectors with opposite fifth signs generates $e_5$. In the first four coordinates the four sign vectors with exactly one negative entry are columns of $(J-2I)/2$, with eigenvalues $1,-1,-1,-1$; thus they span. Central symmetry and full spanning imply positive spanning. Each filling center is therefore individually locked by the backbone alone. A continuous collective filling motion cannot start because each center has an isolated feasible position.
+\end{proof}
+
+\begin{corollary}\label{cor:periodic}
+Every periodic filled packing is saturated, without rattlers, and strictly jammed with respect to each of its period lattices; that is, it is consistently strictly jammed in the terminology of \cite{CSS2014}. Every $X_\xi$ is a local limit of such packings.
+\end{corollary}
+\begin{proof}
+A feasible motion of a filled packing restricts to a feasible motion of the backbone, which has fewer constraints. Theorem~\ref{thm:strict} locks the backbone (up to rigid motion); Lemma~\ref{lem:lock} locks every remaining center. The saturation assertion is Theorem~\ref{thm:sat}. For a local approximation, copy the assignment on growing finite blocks of cell indices, then repeat those blocks periodically. Any fixed bounded observation region eventually sees precisely the original configuration. If a period lattice of the packing is not contained in $L\Z^5$, pass to its intersection with $L\Z^5$, which has finite index because translations of the packing preserve its discrete integer/half-integer coordinate structure; a motion periodic with respect to a lattice is periodic with respect to each of its sublattices.
+\end{proof}
+
+\begin{theorem}[Affine-at-infinity, finite-support rigidity]\label{thm:infinite}
+Let $X_\xi$ be any assignment. Suppose a continuous, labeled, nonoverlapping motion starting from the original packing is of the form
+\begin{equation}\label{eq:infinite}
+ f_t(x)=F_t x+b_t+\delta_t(x),\quad F_0=I,\ b_0=0,\ \delta_0=0,
+\end{equation}
+with $0<\det F_t\le1$, and $\delta_t(x)=0$ outside a fixed finite set of centers, independent of $t$. Then the motion is trivial modulo a common Euclidean isometry.
+\end{theorem}
+\begin{proof}
+First restrict to the backbone. Periodize the finite set of corrections in a sufficiently large $M\Z^5$ cell, placing it well away from all cell boundaries. For sufficiently small time, $F_t$ has smallest singular value at least $1/2$, and all finitely many corrections have norm less than $1$, by continuity. Choose $M$ so that distinct copies of the support are separated in the initial coordinates by more than $2(\sqrt2+2)$. Pairs of centers with initial separation greater than this bound remain nonoverlapping even if both are corrected. Pairs closer than the bound cannot meet two different copies of the support. After a common lattice translation, their displacement data are those of the original motion (or are both zero corrections). They are consequently also nonoverlapping. The resulting periodic backbone motion has nonincreasing cell volume, so Theorem~\ref{thm:strict} makes it trivial. This implies $F_t$ is orthogonal and the original backbone motion is a rigid motion: comparison on uncorrected points spanning space determines the affine part. Lemma~\ref{lem:lock} then fixes every filling center after that same rigid motion is removed. The argument applies to any departure from the initial configuration modulo isometries: at a boundary time of an interval of trivial motions, reset the initial isometry and repeat the local argument. Thus continuity prevents departure at any time.
+\end{proof}
+The special case $F_t=I$, $b_t=0$ says that no finite subset of the spheres of $X_\xi$ can be moved continuously while the others stay fixed; compare the notion of finite stability in \cite{BBC1998}.
+
+\begin{proposition}[First-order rigidity for corrections vanishing at infinity]\label{prop:c0}
+Let $X_\xi$ be any assignment and let $u\colon X_\xi\to\R^5$ be a velocity field of the form $u(x)=Ax+b+w(x)$ with $A\in\R^{5\times5}$, $\tr A\le0$, and $w(x)\to0$ as $\norm{x}\to\infty$. Suppose $(y-x)\cdot(u(y)-u(x))\ge0$ for every pair of centers $x,y$ in contact. Then $A$ is skew-symmetric and $w\equiv0$.
+\end{proposition}
+\begin{proof}
+Let $E$ be the symmetric part of $A$; the skew part does not enter the contact inequalities, and on the backbone they are \eqref{eq:edge}. Summing \eqref{eq:edge} over $n$ consecutive steps of an intact line gives $n\,v^{\mathsf T}Ev+v\cdot(w(x+nv)-w(x))\ge0$. Dividing by $n$ and using the boundedness of $w$ gives $v^{\mathsf T}Ev\ge0$ for every root, and $E=0$ follows as in Section~\ref{sec:rigid}. Then $n\mapsto v\cdot w(x+nv)$ is nondecreasing on $\Z$ and tends to zero in both directions, so it vanishes identically on every intact line. In particular \eqref{eq:bar} holds. By Section~\ref{sec:slices} the tangential projection of $w$ on a safe slice is $a+\Omega x$. For a slice point $x_0$ and a tangent basis vector $e_i$ the points $x_0+2ne_i$ lie in the slice, so decay at infinity forces $\Omega e_i=0$ and then $a=0$. Hence $w_j(x)=0$ whenever $x$ has a safe coordinate other than $j$. If $x$ has exactly one safe coordinate $j$, take the intact line through $x$ with direction $v$ constructed in Section~\ref{sec:lock}; then $0=v\cdot w(x)=w_j(x)$, because the other component of $w(x)$ in the support of $v$ already vanishes. Thus $w=0$ on $K$. For a filling center $r$ with contact vectors $v_i$ to backbone centers the inequalities reduce to $v_i\cdot w(r)\le0$ for all $i$, and positive spanning (Lemma~\ref{lem:lock}) gives $w(r)=0$.
+\end{proof}
+
+\begin{remark}[Motions at infinity]\label{rem:limits}
+Proposition~\ref{prop:c0} is a first-order statement. In infinitely many variables the normalization argument of Theorem~\ref{thm:strict} is not available, so we do not claim that it excludes all actual motions whose corrections vanish at infinity; Theorem~\ref{thm:infinite} covers the finitely supported ones.
+
+Decay of the correction cannot be weakened to boundedness, for any packing whatsoever. If $\varphi\colon\R\to\R$ is nondecreasing and bounded, then $x\mapsto x+\varepsilon\varphi(x_1)e_1$ does not decrease any distance, so it is a nonoverlapping motion of an arbitrary packing with identity affine part and bounded corrections; it opens a subextensive crack and preserves the asymptotic density. Hence no notion of infinite-volume strict jamming that admits arbitrary bounded corrections is satisfied even by $D_5$, and such motions do not distinguish the packings $X_\xi$ from a perfect crystal. This is the reason for formulating strict jamming through periodic boundary conditions, as in Definition~\ref{def:strict}. A boundary-condition-free notion that is meaningful for infinite packings is uniform stability, which is known for the lattice packings $D_d$, $d\ge3$ \cite{BBC1998}; whether $X_\xi$ is uniformly stable is not settled here.
+\end{remark}
+
+\section{Statistical non-hyperuniformity}
+\subsection{Stationarity and ergodicity}
+Let $\xi=(\xi_z)_{z\in\Z^5}$ be a stationary ergodic $\{0,1\}$-valued random field with $p=\mathbb P(\xi_0=1)$, and take $U$ uniform on $[0,L)^5$, independently. Define $X=X_\xi+U$. Translation acts on $U$ modulo $L$ and shifts the field of marks, so the law is stationary. It is ergodic: an event invariant under the full translation group is invariant under the discrete $L\Z^5$ shifts, which act ergodically on the marks at each fixed $U$. Its conditional indicator thus depends only on $U$, and invariance under torus translations makes that indicator almost surely constant. The mean intensity is
+\begin{equation}\label{eq:rho}
+ \rho=\frac{L^5/2-7p}{L^5}.
+\end{equation}
+Here exactly half of the $L^5$ integer points in a half-open cell have even parity, as seen by flipping the least significant bit of one coordinate. Unless stated otherwise the $\xi_z$ are independent Bernoulli variables of parameter $p\in(0,1)$.
+
+\subsection{Window number variance}
+\begin{lemma}[Lattice points in a randomly shifted ball]\label{lem:kendall}
+For $y\in\R^5$ let $G_R(y)=\#\{z\in\Z^5: y+Lz\in B_R(0)\}$. If $U$ is uniform on $[0,L)^5$, then $\Var(G_R(U))=O(R^4)$ as $R\to\infty$.
+\end{lemma}
+\begin{proof}
+The function $G_R$ is bounded and $L\Z^5$-periodic. Its Fourier coefficient at $k\in(2\pi/L)\Z^5$ is
+\[
+ \widehat G_R(k)=\frac1{L^5}\int_{B_R(0)}e^{-ik\cdot y}\,dy
+ =\frac1{L^5}\Bigl(\frac{2\pi R}{\norm{k}}\Bigr)^{5/2}J_{5/2}(\norm{k}R)\qquad(k\ne0),
+\]
+where $J_{5/2}$ is a Bessel function. By Parseval, $\Var(G_R(U))=\sum_{k\ne0}|\widehat G_R(k)|^2$. Since $|J_{5/2}(s)|\le Cs^{-1/2}$ for $s>0$, each term is at most $C'R^4\norm{k}^{-6}$, and $\sum_{k\ne0}\norm{k}^{-6}$ converges over a five-dimensional lattice.
+\end{proof}
+
+\begin{theorem}[Number variance]\label{thm:var}
+For independent Bernoulli marks, \eqref{eq:mainvar} holds.
+\end{theorem}
+\begin{proof}
+All points of a replacement motif are within distance two of its anchor $Lz+U$. Given $U$ and $R$, let $h_z\in\{0,\ldots,8\}$ be the number of points of $H_z+U$ in $B_R(0)$ and let $c'_z\in\{0,1\}$ indicate whether $c_z+U\in B_R(0)$. With $D(U)$ the deterministic backbone count,
+\[
+ N_R=D(U)+\sum_z\bigl(h_z-\xi_z(h_z-c'_z)\bigr),
+ \qquad \Var(N_R\mid U)=p(1-p)\sum_z(h_z-c'_z)^2 .
+\]
+If the anchor lies in $B_{R-2}(0)$ then $h_z-c'_z=7$. All other nonzero terms have anchors in $B_{R+2}(0)\setminus B_{R-2}(0)$ and satisfy $(h_z-c'_z)^2\le64$. The standard lattice-cell volume comparison (tile by cubes of side $L$; boundary cubes lie in a shell of bounded thickness) shows that the number of anchors in $B_r(0)$ is $\kappa_5r^5/L^5+O(r^4)$ uniformly in $U$. Hence, uniformly in $U$,
+\[
+ \Var(N_R\mid U)=\frac{49\kappa_5p(1-p)}{L^5}R^5+O(R^4).
+\]
+Next, let $\mathcal A$ be a set of representatives modulo $L\Z^5$ of $K\cup H\cup\{c\}$, with weights $m_a=1$ on $K$, $m_a=1-p$ on $H$ and $m_c=p$. Then $\E[N_R\mid U]=\sum_{a\in\mathcal A}m_aG_R(a+U)$. Each $G_R(a+U)$ has the same law as $G_R(U)$, so by Minkowski's inequality and Lemma~\ref{lem:kendall} the standard deviation of $\E[N_R\mid U]$ is at most $(\sum_a m_a)\,O(R^2)$, and $\Var(\E[N_R\mid U])=O(R^4)$. The law of total variance, $\Var(N_R)=\E[\Var(N_R\mid U)]+\Var(\E[N_R\mid U])$, gives \eqref{eq:mainvar}.
+\end{proof}
+Equivalently, $\Var(N_R)/(\rho\,\kappa_5R^5)\to49p(1-p)/(L^5/2-7p)$, the value \eqref{eq:mainS}. This proves failure of \eqref{eq:HU}. Moreover, the spatial ergodic theorem applied to $N_R$ and $N_R^2$ for each integer $R$ identifies the ensemble variance with the spatially averaged window variance for almost every realization simultaneously at all integer radii. The packing bound makes these observables bounded for each fixed $R$. Hence almost every single realization fails to be hyperuniform in the window-averaged sense as well.
+
+\begin{remark}[Other mark fields]\label{rem:fields}
+Lemma~\ref{lem:packing}, Theorem~\ref{thm:sat}, Corollary~\ref{cor:periodic}, Theorem~\ref{thm:infinite} and Proposition~\ref{prop:c0} hold for every assignment, so the fluctuations of $X$ are inherited from an arbitrary stationary ergodic field of marks. For example, let $\xi_z=\eta_{z_1}$ with $(\eta_a)_{a\in\Z}$ independent Bernoulli variables of parameter $p$; this field is stationary and ergodic. Given $U$, the layer $z_1=a$ contributes $-\eta_aW_a$ to $N_R$ with $W_a=\sum_{z_1=a}(h_z-c'_z)$, so $\Var(N_R\mid U)=p(1-p)\sum_aW_a^2$. For the order $R/L$ layers whose first anchor coordinate is at most $R/2$ in absolute value, $W_a\ge cR^4$. Therefore $\Var(N_R)\ge c'R^9$: the packing is saturated, has consistently strictly jammed periodic approximants, and has number fluctuations far larger than those of a Poisson process.
+\end{remark}
+
+\begin{remark}[A definition through continuity in law]\label{rem:LR}
+Lachi\`eze-Rey \cite[Definition~6.2]{LR2025} tentatively proposes to call a stationary hard-sphere point process strictly jammed if it is not the starting point of a family of stationary hard-sphere point processes that is continuous in law for the vague topology and along which the intensity is nondecreasing and finally larger. The process $X$ does not have this property: by \eqref{eq:rho}, lowering $p$ continuously gives such a family. The same holds for every stationary hard-sphere process whose intensity is not the largest possible, because its law can be mixed continuously with that of a denser one, so under that definition only processes of maximal intensity are strictly jammed. Continuity in law permits spheres to be removed and inserted in a vanishing fraction of space. It is therefore a different requirement from the absence of continuous nonoverlapping motions, which is the mechanical notion of \cite{CSS2014,DonevJAP,TS2003} used in this paper.
+\end{remark}
+
+\subsection{Fixed-count periodic ensemble and diffraction}\label{sec:S}
+Use an $Ln$ cell in each coordinate, $n\ge2$, containing $m=n^5$ motifs. Choose exactly $q=\lfloor pm\rfloor$ modified cavities uniformly without replacement and write $p_n=q/m$. The total particle number is deterministic,
+\[
+ N=m\bigl(L^5/2-7p_n\bigr).
+\]
+At the nonzero reciprocal supercell wavevector $k_n=(2\pi/(Ln))e_1$, define the structure factor by $S_n(k)=N^{-1}|\sum_{x\ \text{in cell}}e^{-ik\cdot x}|^2$. The full original lattice contribution vanishes at $k_n$ by the geometric sum over the $n$ translations by $Le_1$ in the first coordinate. Substitution at site $z$ changes the amplitude by $e^{-ik_n\cdot Lz}\Delta(k_n)$, with
+\[
+ \Delta(k)=e^{-ik\cdot c}-\sum_{h\in H}e^{-ik\cdot h},\qquad \Delta(0)=-7.
+\]
+For uniform fixed-count selection, each mark has variance $p_n(1-p_n)$; exchangeability and the deterministic sum give covariance $-p_n(1-p_n)/(m-1)$ for distinct marks. The phases $a_z=e^{-ik_n\cdot Lz}$ have $|a_z|=1$ and sum zero, so $\sum_{z\ne z'}a_z\overline{a_{z'}}=-m$. Expanding the second moment gives
+\begin{equation}\label{eq:finiteS}
+ \E S_n(k_n)=\frac{m}{m-1}\frac{p_n(1-p_n)|\Delta(k_n)|^2}{L^5/2-7p_n}.
+\end{equation}
+Continuity of $\Delta$ at zero and $p_n\to p$ prove \eqref{eq:mainS}.
+
+For the independent infinite ensemble one can also decompose its autocovariance diffraction into the periodic mean pattern and the centered, independent cell contributions. With $\eta=\delta_c-\sum_{h\in H}\delta_h$ and $\widetilde\eta(A)=\eta(-A)$, the centered autocovariance is $p(1-p)L^{-5}\eta*\widetilde\eta$: all cross-cell expectations vanish. Its Fourier transform (convention $e^{-ik\cdot x}$, with spectral integration measure $d^5k/(2\pi)^5$), divided by $\rho$, gives the normalized diffuse structure factor
+\[
+ S_{\mathrm{diff}}(k)=\frac{p(1-p)|\Delta(k)|^2}{L^5/2-7p}.
+\]
+The periodic mean contributes Bragg peaks, not this continuous part. The diffuse limit at zero agrees with \eqref{eq:mainS} and with Theorem~\ref{thm:var}. The window-variance proof above is independent of any diffraction convention.
+
+\begin{remark}[Order of limits]
+Every fixed periodic point pattern is itself hyperuniform in the infinite-window limit. Our result concerns the random thermodynamic limit and the joint sequence $k_n\to0$ of growing periodic supercells, not a claim that any one finite periodic approximation is non-hyperuniform. Equation~\eqref{eq:finiteS} is an ensemble mean, not a claim of pointwise convergence of the smallest-mode intensity for every configuration.
+\end{remark}
+
+\section{Conclusion and scope}
+Theorems~\ref{thm:sat}, \ref{thm:strict}, \ref{thm:infinite} and \ref{thm:var}, Lemma~\ref{lem:lock}, Corollary~\ref{cor:periodic}, Proposition~\ref{prop:c0} and the structure-factor calculation of Section~\ref{sec:S} prove Theorem~\ref{thm:main}. Saturated packings of identical spheres in $\R^5$ that are strictly jammed with respect to every period lattice therefore have stationary ergodic thermodynamic limits that are not hyperuniform, with $S(k\to0)\approx2.4\times10^{-2}$ for $L=4$, $p=1/2$ in the independent case, and with number variance of order at least $R^9$ for suitably correlated marks. With strict jamming understood through periodic boundary conditions, the form in which it is defined in \cite{CSS2014} and tested in \cite{Donev2004}, this contradicts the original conjecture of \cite{TS2003} in dimension five.
+
+Three limitations should be kept in view. First, the substitutions are point defects relative to $D_5$, so the refined defect-free conjecture of \cite{T2021} is untouched; the result shows that some hypothesis beyond saturation is necessary. Second, for nonperiodic realizations we prove finite-support rigidity (Theorem~\ref{thm:infinite}) and first-order rigidity against corrections vanishing at infinity (Proposition~\ref{prop:c0}), but not a nonlinear statement for infinitely supported corrections, nor uniform stability, which is known for $D_5$ itself \cite{BBC1998}. By Remark~\ref{rem:limits}, bounded infinitely supported corrections cannot be excluded for any packing, the perfect lattice $D_5$ included, and by Remark~\ref{rem:LR} the random packing is not strictly jammed in the non-mechanical sense of \cite{LR2025}. Third, the construction relies on the exact contact geometry of the half-cube cavity in $D_5$, in which the inserted sphere touches sixteen backbone spheres; we have no analogue in dimensions two and three.
+
+\begin{thebibliography}{99}
+\bibitem{BBC1998} Andr\'as Bezdek, K\'aroly Bezdek, and Robert Connelly. \href{https://doi.org/10.1007/PL00009374}{Finite and uniform stability of sphere packings}. \emph{Discrete \& Computational Geometry}, 20:111--130, 1998.
+\bibitem{CR2024} Henry Cohn and Isaac Rajagopal. \href{https://arxiv.org/abs/2412.00937}{Variations on five-dimensional sphere packings}, 2024. arXiv:2412.00937.
+\bibitem{CSS2014} Robert Connelly, Jeffrey D. Shen, and Alexander D. Smith. \href{https://doi.org/10.1007/s00454-014-9636-z}{Ball packings with periodic constraints}. \emph{Discrete \& Computational Geometry}, 52:754--779, 2014. arXiv:1301.0664.
+\bibitem{CS1995} John H. Conway and Neil J. A. Sloane. What are all the best sphere packings in low dimensions? \emph{Discrete \& Computational Geometry}, 13:383--403, 1995.
+\bibitem{DonevJAP} Aleksandar Donev, Salvatore Torquato, Frank H. Stillinger, and Robert Connelly. Jamming in hard sphere and disk packings. \emph{Journal of Applied Physics}, 95(3):989--999, 2004.
+\bibitem{Donev2004} Aleksandar Donev, Salvatore Torquato, Frank H. Stillinger, and Robert Connelly. \href{https://doi.org/10.1016/j.jcp.2003.11.022}{A linear programming algorithm to test for jamming in hard-sphere packings}. \emph{Journal of Computational Physics}, 197:139--166, 2004.
+\bibitem{KT2018} Jaeuk Kim and Salvatore Torquato. \href{https://doi.org/10.1103/PhysRevB.97.054105}{Effect of imperfections on the hyperuniformity of many-body systems}. \emph{Physical Review B}, 97(5):054105, 2018.
+\bibitem{LR2025} Rapha\"el Lachi\`eze-Rey. \href{https://arxiv.org/abs/2510.18392}{Hyperuniform random measures, transport and rigidity}, 2025. arXiv:2510.18392.
+\bibitem{MJT2023} Charles Emmett Maher, Yang Jiao, and Salvatore Torquato. \href{https://arxiv.org/abs/2311.06970}{Hyperuniformity of maximally random jammed packings of hyperspheres across spatial dimensions}. \emph{Physical Review E}, 108(6):064602, 2023. arXiv:2311.06970.
+\bibitem{SST2003} Frank H. Stillinger, Hajime Sakai, and Salvatore Torquato. Lattice-based random jammed configurations for hard particles. \emph{Physical Review E}, 67(3):031107, 2003.
+\bibitem{T2018rep} Salvatore Torquato. \href{https://doi.org/10.1016/j.physrep.2018.03.001}{Hyperuniform states of matter}. \emph{Physics Reports}, 745:1--95, 2018. arXiv:1801.06924.
+\bibitem{T2018} Salvatore Torquato. \href{https://doi.org/10.1063/1.5036657}{Perspective: Basic understanding of condensed phases of matter via packing models}. \emph{The Journal of Chemical Physics}, 149(2):020901, 2018.
+\bibitem{T2021} Salvatore Torquato. \href{https://doi.org/10.1103/PhysRevE.103.052126}{Structural characterization of many-particle systems on approach to hyperuniform states}. \emph{Physical Review E}, 103(5):052126, 2021. arXiv:2103.14989.
+\bibitem{TS2003} Salvatore Torquato and Frank H. Stillinger. \href{https://doi.org/10.1103/PhysRevE.68.041113}{Local density fluctuations, hyperuniformity, and order metrics}. \emph{Physical Review E}, 68(4):041113, 2003.
+\end{thebibliography}
+\end{document}

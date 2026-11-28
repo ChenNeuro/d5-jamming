@@ -1,0 +1,6 @@
+Motif counts and doubled squared distances: PASS
+Modulo-4 intact-line certificates: PASS
+Modulo-6 intact-line certificates: PASS
+Modulo-8 intact-line certificates: PASS
+Modulo-10 intact-line certificates: PASS
+Modulo-12 intact-line certificates: PASS

@@ -1,0 +1,72 @@
+# 五维 D5 堆积反例候选 — 研究笔记（中文）
+
+英文概览见 [README.md](README.md)。本文件记录文件说明、数值检查结果、修订记录与查新结论。
+
+## 文件
+- `d5_jamming.tex`：英文论文源文件，自带参考文献；无外部图片或 BibTeX 依赖。**2026-11-28 审查后已重写**（见“修订记录”）。
+- PDF：修订后的 `.tex` 尚未编译（修订环境没有 LaTeX），仓库中暂不包含 PDF；修订前的旧 PDF 与 zip 不纳入版本库。
+- `D5Jamming.lean`：Lean 4 + mathlib 部分形式化代码，**未经 Lean 编译验证**，且只覆盖 L = 8 这一实例；论文正文不再引用它。
+- `check_finite.py` 和 `finite_checks.txt`：精确整数有限检查（模 L 证书，L = 4, 6, 8, 10, 12）及实际输出。
+- `check_jamming_lp.py`：一阶严格堵塞的线性规划检验（含应变、tr E ≤ 0）以及最小球心距、最大空洞的数值搜索。需要 numpy、scipy。
+- `check_bar_nullity.py`：完整接触线杆系刚度矩阵的零空间维数（应为 5，仅平移）。需要 numpy、scipy。
+
+## 编译
+TeX：`pdflatex d5_jamming.tex` 两次，或者 `latexmk -pdf d5_jamming.tex`。重写后的 `.tex` 只做过引用、环境配对等静态检查，**尚未实际编译**。
+
+Lean：先安装 Lean 4 / elan，并进入一个已配置 mathlib 的项目（参考 https://leanprover-community.github.io/get_started.html 的安装流程）。将 `D5Jamming.lean` 放在项目根目录，运行：
+
+```sh
+lake exe cache get
+lake env lean D5Jamming.lean
+```
+
+项目的 Lean 版本须匹配其 mathlib 版本。该文件从未被实际 elaborate 或经内核检查，上述命令为复核途径而非已经成功运行的记录。文件没有 `sorry`；`native_decide` 依赖编译器公理 `Lean.ofReduceBool`，若要求完全内核归约，应替换为 `decide`。未完成的全局结论仅以 `Prop` 定义或注释列出，并非定理。
+
+## 数值检查（均非证明）
+```sh
+python check_finite.py
+python check_jamming_lp.py 4 4 backbone     # 骨架，约 15 秒
+python check_jamming_lp.py 4 4 fillB        # 全部空腔取 B 态
+python check_jamming_lp.py 2 4 backbone     # 反向对照：L = 2 应判为不堵塞
+python check_bar_nullity.py 4 4
+python check_bar_nullity.py 4 8             # 约 1 分钟
+python check_bar_nullity.py 8 8             # 约 4 分钟
+```
+已实际得到的结果：
+- L = M = 4 的骨架与全 B 填充：LP 可行锥平凡；L = 2 对照被正确判为不堵塞。
+- (L, M) = (4,4)、(4,8)、(8,8)：零空间维数均为 5。
+- L = 4、8 的全 B 与随机混合填充：最小球心距恰为 √2，随机搜索到的最大空洞半径约 1.22–1.26 < √2。
+- 没有完成的：M ≥ 6 的完整 LP（L = 6、8 的 LP 运行十多分钟未结束，已中止）。可设 `SKIPLP=1` 只跑距离与空洞检查。
+
+## 论文中的结论（修订后）
+1. 对任意偶数 L ≥ 4：八球/一球替换的精确非重叠性、对所有赋值的饱和性与填充锁定。
+2. 公共骨架及所有周期填充相对于每个周期格严格堵塞（Connelly–Shen–Smith 的 consistently strictly jammed），含非线性运动排除。
+3. 非周期配置：仿射无增体积边界加有限支撑修正下刚性；对无穷远趋零的修正一阶刚性（新增命题）。
+4. 独立替换时 Var(N_R) = 49κ₅p(1−p)R⁵/L⁵ + O(R⁴)（由下界加强为精确渐近）；固定粒子数周期系综的小波矢结构因子极限 49p(1−p)/(L⁵/2 − 7p)，L = 4、p = 1/2 时约 0.0241。
+5. 所有确定性结论对任意赋值成立；分层相关的标记场给出 Var(N_R) ≳ R⁹。
+
+## 修订记录（2026-11-28）
+- 空腔周期由固定的 L = 8 推广到任意偶数 L ≥ 4（L = 4 时非超均匀效应约为原来的 32 倍）。
+- 方差结论由 liminf 下界改为精确渐近，新增随机平移球内格点数方差引理。
+- 新增一般平稳遍历标记场的注记、趋零修正的一阶刚性命题、关于无穷远运动类的注记（有界“开裂”运动对任何堆积都存在）。
+- 引言重写：直接引用 Torquato, Phys. Rev. E 103, 052126 (2021) 的 defect-free 修订猜想，把结果定位为“原猜想的饱和条件在 d = 5 不充分”的严格构造，不主张反驳修订猜想。
+- 去掉 “Research draft” 页眉、标题脚注和结尾的审查状态表；作者栏填为 Yihao Chen, College of Engineering, Peking University。
+- 参考文献表改为与 RIDGER 论文（*Seen but Not Connected*）一致的格式：按第一作者姓氏排序、作者全名、期刊全称、“卷(期):页码, 年”，DOI 以标题超链接保留。
+- 新增参考文献：Torquato 2018 (Phys. Rep.)、Torquato 2021、Donev et al. 2004、Bezdek–Bezdek–Connelly 1998。
+
+## 查新结论（2026-11-28）
+约 30 次检索（arXiv、期刊、引用 arXiv:2103.14989 的 45 篇文献标题、MathOverflow、2025–26 年 AI 辅助数学预印本）**没有发现**已发表的“饱和 + 严格（或集体）堵塞 + 非超均匀”的等径球显式构造，也没有发现“把晶格中一簇球换成更少的球而保持堵塞/饱和”的工作。把握度对 arXiv 与期刊约八成半，对学位论文、报告、博客较低。未能核对的包括：Stillinger–Sakai–Torquato 2003 与 Bezdek–Bezdek–Connelly 1998 的全文、引用 2003 年原文的全部文献。
+
+据此新增的引用与注记：
+- 引言：空位缺陷例子（Stillinger–Sakai–Torquato 2003；Torquato 2018 Phys. Rep. 第 11.1.3 节）、缺陷对超均匀性的影响（Kim–Torquato 2018）、d = 3–5 的 MRJ 数值结果（Maher–Jiao–Torquato 2023）。
+- 定义部分：周期严格堵塞与晶胞选取的依赖性（Donev et al., J. Appl. Phys. 2004）。
+- 第 2 节新增“层图像”注记（Conway–Sloane 1995；Cohn–Rajagopal 2024）。
+- 第 6 节新增注记：按 Lachièze-Rey（arXiv:2510.18392，定义 6.2）以“依分布连续”表述的试探性定义，本文的随机堆积**不是**严格堵塞的（连续降低 p 即可提高强度）；该定义下只有强度最大的过程才严格堵塞，与本文的力学定义不同。此处对定义 6.2 的转述来自 PDF 文本抽取，**需对照原文核对**。
+- 注明 D_d (d ≥ 3) 的 uniform stability 已知（Bezdek–Bezdek–Connelly 1998，仅据摘要）。
+
+## 还未完成
+- 重新编译 PDF 并通读排版；重新打包 zip。
+- Lean 文件的编译与扩展。
+- 无限支撑、非周期集体运动的非线性刚性，以及 Bezdek–Bezdek–Connelly 意义下的 uniform stability。
+- 二维、三维的类似构造。
+- 尚无独立同行审查；新颖性见查新结论。
