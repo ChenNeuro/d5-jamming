@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D5 jamming · Jammed, Saturated, Not Hyperuniform</title>
+<meta name="description" content="Replace eight spheres of the D5 lattice by one. The packing stays saturated and strictly jammed, but it is no longer hyperuniform.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0d0d'/%3E%3Ccircle cx='10' cy='10' r='3.2' fill='%23A9B0B7'/%3E%3Ccircle cx='22' cy='10' r='3.2' fill='%23A9B0B7'/%3E%3Ccircle cx='10' cy='22' r='3.2' fill='%23A9B0B7'/%3E%3Ccircle cx='22' cy='22' r='3.2' fill='%23A9B0B7'/%3E%3Ccircle cx='16' cy='16' r='4.6' fill='%23E64B35'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#ffffff; --fg:#0d0d0d; --muted:#62626e; --faint:#9a9aa6; --line:#e8e8ec; --soft:#f5f5f7;
+  --accent:#E64B35; --cluster:#5E6B78; --lattice:#A9B0B7;
+  --text:640px; --wide:1120px; --pad:clamp(18px, 4vw, 32px); --gap:clamp(64px, 10vw, 128px);
+  --font: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+:root[data-theme="dark"]{ --bg:#0c0c0d; --fg:#f3f3f4; --muted:#a9a9b4; --faint:#7d7d89; --line:#26262b; --soft:#18181b; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#0c0c0d; --fg:#f3f3f4; --muted:#a9a9b4; --faint:#7d7d89; --line:#26262b; --soft:#18181b; } }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{margin:0; background:var(--bg); color:var(--fg); font-family:var(--font); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%; height:auto; display:block}
+.col,.wide{max-width:calc(var(--wide) + 2 * var(--pad)); margin:0 auto; padding:0 var(--pad)}
+.lede,.sub,.say,.cap,.note,.desc{max-width:var(--text)}
+.split{display:grid; grid-template-columns:minmax(0, 1fr); gap:clamp(20px, 3.4vw, 48px); align-items:start}
+@media (min-width:960px){
+  .split{grid-template-columns:minmax(0, 7fr) minmax(0, 5fr)}
+  .split.even{grid-template-columns:minmax(0, 1fr) minmax(0, 1fr)}
+  .split .side > :first-child{margin-top:0}
+}
+.hero{display:grid; grid-template-columns:minmax(0, 1fr); gap:22px clamp(20px, 3.4vw, 48px); grid-template-areas:"title" "fig" "ctrl"}
+.hero .htitle{grid-area:title} .hero .hfig{grid-area:fig} .hero .hctrl{grid-area:ctrl}
+.hero .legend{margin-top:14px}
+@media (min-width:960px){
+  .hero{grid-template-columns:minmax(0, 5fr) minmax(0, 6fr); grid-template-rows:1fr auto; grid-template-areas:"title fig" "ctrl fig"}
+  .hero .htitle{padding-top:clamp(4px, 2vw, 28px)}
+  .hero .hctrl{align-self:end}
+}
+nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:saturate(180%) blur(14px)}
+nav .wide{display:flex; align-items:center; gap:20px; height:54px}
+nav .brand{font-weight:650; letter-spacing:-0.01em; text-decoration:none}
+nav .links{display:flex; gap:22px; margin-left:auto; font-size:14.5px}
+nav .links a{text-decoration:none; color:var(--muted); white-space:nowrap}
+nav .links a:hover{color:var(--fg)}
+.iconbtn{border:0; background:transparent; color:var(--muted); width:32px; height:32px; border-radius:999px; cursor:pointer; font-size:16px; flex:none}
+@media (max-width:640px){ nav .links a:not(.keep){display:none} }
+h1{font-size:clamp(34px, 6vw, 60px); line-height:1.04; letter-spacing:-0.035em; font-weight:620; margin:0 0 18px}
+h2{font-size:clamp(26px, 4vw, 40px); line-height:1.1; letter-spacing:-0.03em; font-weight:620; margin:0 0 14px}
+h3{font-size:18px; letter-spacing:-0.01em; font-weight:620; margin:0 0 6px}
+p{margin:0 0 16px}
+.lede{font-size:clamp(18px, 2.2vw, 21px); line-height:1.5; color:var(--muted); margin:0 0 26px}
+.kicker{font-size:14px; color:var(--faint); margin-bottom:12px}
+.sub{color:var(--muted); font-size:clamp(17px, 2vw, 19px); line-height:1.55; margin:0}
+.cap{font-size:14px; color:var(--faint); margin:12px 0 0; line-height:1.5}
+.btn{display:inline-flex; align-items:center; height:44px; padding:0 22px; border-radius:999px; border:1px solid var(--fg); background:var(--fg); color:var(--bg); font:inherit; font-size:15.5px; font-weight:560; text-decoration:none; cursor:pointer}
+.btn.ghost{background:transparent; color:var(--fg); border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--fg)}
+.btn[aria-disabled="true"]{opacity:.45; cursor:default}
+.btns{display:flex; flex-wrap:wrap; gap:10px}
+.authors{font-size:15px; color:var(--muted); margin:22px 0 0}
+header{padding:clamp(36px, 5vw, 64px) 0 0}
+section{padding-top:var(--gap)}
+.fig{margin-top:clamp(24px, 4vw, 40px)}
+.paper{background:#fff; border-radius:16px; overflow:hidden; border:1px solid var(--line)}
+.seg{display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:3px; background:var(--soft); border-radius:999px; gap:2px; max-width:100%}
+.seg button{border:0; background:transparent; color:var(--muted); font:inherit; font-size:14px; font-weight:560; padding:7px 18px; border-radius:999px; cursor:pointer; white-space:nowrap; text-align:center}
+.seg button[aria-pressed="true"]{background:var(--fg); color:var(--bg)}
+.legend{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13.5px; color:var(--muted)}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px}
+.reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1; transform:none}
+/* compare */
+.cmp{position:relative; overflow:hidden; --pos:50%; user-select:none; -webkit-user-select:none; touch-action:pan-y; cursor:ew-resize; outline:none}
+.cmp img{width:100%; pointer-events:none; -webkit-user-drag:none}
+.cmp .over{position:absolute; inset:0; clip-path:inset(0 0 0 var(--pos))}
+.cmp .bar{position:absolute; top:0; bottom:0; left:var(--pos); width:2px; margin-left:-1px; background:#0d0d0d}
+.cmp .knob{position:absolute; top:50%; left:var(--pos); width:38px; height:38px; margin:-19px 0 0 -19px; border-radius:999px; background:#0d0d0d; display:grid; place-items:center; box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.cmp .knob svg{width:18px; height:18px}
+.cmp .tag{position:absolute; top:10px; font-size:12.5px; font-weight:620; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.94); color:#0d0d0d}
+.cmp .tag.l{left:10px} .cmp .tag.r{right:10px; color:var(--accent)}
+.stage.anim .cmp .over{transition:clip-path .5s cubic-bezier(.2,.7,.2,1)} .stage.anim .cmp .bar,.stage.anim .cmp .knob{transition:left .5s cubic-bezier(.2,.7,.2,1)}
+.cmp.zoom{border-top:1px solid #ececf0}
+/* numbers */
+.nums{display:grid; grid-template-columns:repeat(2, 1fr); gap:32px 32px; margin-top:clamp(28px, 4vw, 44px)}
+.num b{display:block; font-size:clamp(30px, 4.4vw, 44px); letter-spacing:-0.04em; line-height:1; font-weight:620; margin-bottom:10px; white-space:nowrap}
+.num b small{font-size:.48em; color:var(--faint); font-weight:560; letter-spacing:0}
+.num b i{font-style:normal; color:var(--faint); font-weight:400; margin:0 .12em}
+.num span{font-size:14.5px; color:var(--muted); line-height:1.45; display:block}
+@media (min-width:960px){ .nums.four{grid-template-columns:repeat(4, 1fr)} .side .num b{font-size:36px} }
+/* interactive */
+svg{display:block; width:100%; height:auto} svg text{font-family:var(--font)}
+.ctl{display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center; margin-top:10px}
+.ctl span{font-size:14px; color:var(--muted)} .ctl b{font-family:var(--mono); font-size:13.5px; font-weight:600; min-width:64px; text-align:right}
+.say{font-size:16px; color:var(--muted); margin:14px 0 0; min-height:3.2em}
+.say b{color:var(--fg); font-weight:620}
+input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:4px; background:var(--line); border-radius:99px; outline:none; margin:10px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:22px; height:22px; border-radius:50%; background:var(--fg); border:3px solid var(--bg); box-shadow:0 0 0 1px var(--fg); cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px; height:16px; border-radius:50%; background:var(--fg); border:3px solid var(--bg); box-shadow:0 0 0 1px var(--fg); cursor:pointer}
+.readout{display:flex; flex-wrap:wrap; gap:8px 28px; align-items:baseline; margin-top:14px; font-size:14.5px; color:var(--muted)}
+.readout b{font-size:24px; letter-spacing:-0.02em; font-weight:620; color:var(--fg); margin-left:6px}
+.legend.under{margin-top:12px}
+/* steps */
+.stepl{display:grid; gap:2px}
+.stepl > div{display:grid; grid-template-columns:26px minmax(0, 1fr); border-left:2px solid var(--line); padding:9px 0 9px 14px}
+.stepl > div:hover{border-left-color:var(--fg)}
+.stepl .n{font-family:var(--mono); font-size:13px; color:var(--faint); padding-top:3px}
+.stepl b{font-size:16.5px; font-weight:620; letter-spacing:-0.01em}
+.stepl .d{grid-column:2; font-size:15px; color:var(--muted); line-height:1.5; margin-top:3px}
+.pair{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.pair figure{margin:0}
+.pair figcaption{font-size:13.5px; color:var(--muted); padding:10px 2px 0}
+.pair figcaption b{color:var(--fg); font-weight:620}
+.pair figure:last-child figcaption b{color:var(--accent)}
+.math{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif; font-style:italic; white-space:nowrap}
+/* cards */
+.cards{display:grid; grid-template-columns:1fr; gap:14px}
+@media (min-width:860px){ .cards{grid-template-columns:repeat(3, 1fr)} }
+.card{background:var(--soft); border-radius:16px; padding:22px 22px 20px}
+.card .k{font-family:var(--mono); font-size:12.5px; color:var(--faint); margin-bottom:10px}
+.card p{font-size:15px; color:var(--muted); margin:0}
+.card p + p{margin-top:10px}
+.card.hot h3{color:var(--accent)}
+.list{margin:0; padding:0; list-style:none; display:grid; gap:2px}
+.list li{border-left:2px solid var(--line); padding:9px 0 9px 14px; font-size:15.5px; color:var(--muted); line-height:1.5}
+.list li b{color:var(--fg); font-weight:620}
+.note{font-size:14px; color:var(--faint); margin:8px 0 0}
+pre{background:var(--soft); border-radius:14px; padding:18px 20px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; font-family:var(--mono); font-size:13px; line-height:1.55; margin:26px 0 0}
+@media (min-width:960px){ .split pre{margin:0} }
+footer{padding:var(--gap) 0 56px; color:var(--faint); font-size:13.5px}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important; scroll-behavior:auto !important} .reveal{opacity:1; transform:none} }
+</style>
+</head>
+<body>
+
+<nav><div class="wide">
+  <a class="brand" href="#top">D5 jamming</a>
+  <div class="links"><a href="#question">Question</a><a href="#construction">Construction</a><a href="#proved">What is proved</a><a href="#fluctuations">Fluctuations</a><a href="#scope">Scope</a><a class="keep" href="#paper">Paper</a></div>
+  <button class="iconbtn" id="theme" aria-label="Switch between light and dark">◐</button>
+</div></nav>
+
+<header id="top">
+  <div class="wide hero stage" id="stage">
+    <div class="htitle">
+      <h1>Jammed, Saturated, Not Hyperuniform</h1>
+      <p class="lede">Swap eight spheres of the D₅ lattice for one. The packing stays saturated and strictly jammed, yet its density fluctuations are no longer suppressed.</p>
+      <div class="btns"><a class="btn" href="d5_jamming.pdf">Read the paper</a><a class="btn ghost" href="#fluctuations">See the fluctuations</a></div>
+      <p class="authors">Yihao Chen · College of Engineering, Peking University</p>
+    </div>
+    <div class="hfig paper">
+      <div class="cmp" tabindex="0" aria-label="Move across the image to compare the lattice packing with the substituted packing">
+        <img src="assets/hero_lattice.webp" alt="Cross-section of the D5 lattice packing: a regular array of grey spheres, with nine clusters of darker spheres marking the cavity sites" width="2400" height="1800">
+        <div class="over"><img src="assets/hero_subst.webp" alt="The same cross-section after substitution: three of the nine clusters are gone and a single red sphere sits in each of their places" width="2400" height="1800"></div>
+        <div class="bar"></div><div class="knob"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5 3 10l4 5M13 5l4 5-4 5"/></svg></div>
+        <span class="tag l">D₅ lattice</span><span class="tag r">8 → 1 substitution</span>
+      </div>
+      <div class="cmp zoom" aria-hidden="true">
+        <img src="assets/hero_lattice_zoom.webp" alt="" width="2400" height="620">
+        <div class="over"><img src="assets/hero_subst_zoom.webp" alt="" width="2400" height="620"></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+    <div class="hctrl">
+      <div class="legend"><span><i style="background:var(--lattice)"></i>lattice spheres</span><span><i style="background:var(--cluster)"></i>a cluster of eight</span><span><i style="background:var(--accent)"></i>the one sphere that replaces it</span></div>
+      <p class="cap">A three-dimensional cross-section (x₄ = ½, x₅ = 0) of the five-dimensional packing, two layers deep. The strip shows the boxed rows from the side, front row removed. Lattice spheres are cut off-centre and look smaller than the inserted sphere, which is cut through its centre; all spheres have the same radius. One random draw at p = ½: 3 of the 9 clusters shown are replaced.</p>
+    </div>
+  </div>
+</header>
+
+<section id="question">
+  <div class="col">
+    <div class="kicker">The question</div>
+    <h2 class="reveal">Does jamming force hyperuniformity?</h2>
+    <p class="sub reveal">In 2003 Torquato and Stillinger conjectured that every strictly jammed, saturated, infinite packing of identical spheres is hyperuniform: the number of spheres in a large window fluctuates less than the window's volume. Saturation, meaning no room to insert another sphere, is there to rule out crystals with vacancies.</p>
+  </div>
+  <div class="wide">
+    <div class="nums four reveal">
+      <div class="num"><b>8<i>→</i>1</b><span>spheres per substitution. Seven are lost each time, at random.</span></div>
+      <div class="num"><b>16</b><span>lattice spheres touch the inserted one and hold it in place.</span></div>
+      <div class="num"><b>0.024</b><span>structure factor as k → 0, for L = 4 and p = ½. Hyperuniform means 0.</span></div>
+      <div class="num"><b>d<small> = </small>5</b><span>is where this works. Dimensions two and three stay open.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="construction">
+  <div class="col">
+    <div class="kicker">Construction</div>
+    <h2 class="reveal">Eight out, one in.</h2>
+    <p class="sub reveal">A vacancy leaves a hole, so it breaks saturation. This defect leaves none: the cluster that is removed is exactly the set of spheres a new one would collide with.</p>
+  </div>
+  <div class="wide fig split reveal">
+    <div class="pair">
+      <figure><div class="paper"><img src="assets/motif_eight.webp" alt="Eight dark spheres at the corners of a cube, touching along its edges" width="900" height="760" loading="lazy"></div><figcaption><b>State A.</b> The eight lattice spheres of one cluster.</figcaption></figure>
+      <figure><div class="paper"><img src="assets/motif_one.webp" alt="One red sphere at the centre of the cube; dashed outlines mark the eight removed spheres" width="900" height="760" loading="lazy"></div><figcaption><b>State B.</b> One sphere at their common centre.</figcaption></figure>
+    </div>
+    <div class="side">
+      <div class="stepl">
+        <div><span class="n">1</span><b>Start from D₅</b><span class="d">Integer points of ℝ⁵ with even coordinate sum, each the centre of a sphere of diameter √2. Every sphere touches 40 others.</span></div>
+        <div><span class="n">2</span><b>Pick a cluster</b><span class="d">Eight lattice points forming a cross-polytope in one hyperplane. They all lie at distance 1 from a common centre <span class="math">c</span>.</span></div>
+        <div><span class="n">3</span><b>Swap</b><span class="d">Remove the eight and put one sphere at <span class="math">c</span>. It touches 16 lattice spheres in the two neighbouring layers, exactly, and overlaps nothing.</span></div>
+        <div><span class="n">4</span><b>Repeat at random</b><span class="d">Do this independently with probability <span class="math">p</span> in every cell of the sublattice <span class="math">L</span>ℤ⁵, for any even <span class="math">L</span> ≥ 4.</span></div>
+      </div>
+      <p class="cap">Same cross-section as above. In it the eight spheres appear at the corners of a unit cube and the new sphere at its centre.</p>
+    </div>
+  </div>
+</section>
+
+<section id="proved">
+  <div class="col">
+    <div class="kicker">What is proved</div>
+    <h2 class="reveal">Three properties, each with a proof.</h2>
+    <p class="sub reveal">The first two hold for every choice of substitutions, random or not. The third is what the randomness adds.</p>
+  </div>
+  <div class="wide fig cards reveal">
+    <div class="card"><div class="k">Theorem 3.2</div><h3>Saturated</h3><p>Every point of space is closer than one diameter to some centre. No further sphere fits anywhere, not even marginally.</p><p>A nearest-lattice-point bound reduces the claim to one cavity; a short case analysis finishes it.</p></div>
+    <div class="card"><div class="k">Theorem 4.2 · Corollary 5.2</div><h3>Strictly jammed</h3><p>Every periodic choice is strictly jammed with respect to each of its period lattices, cell strain of non-increasing volume included. No rattlers.</p><p>Unbroken contact lines rule out strain; four-dimensional lattice slices lock every velocity.</p></div>
+    <div class="card hot"><div class="k">Theorem 6.2</div><h3>Not hyperuniform</h3><p>In a ball of radius <span class="math">R</span> the number variance is <span class="math">cR</span>⁵ + O(<span class="math">R</span>⁴) with <span class="math">c</span> = 49κ₅<span class="math">p</span>(1−<span class="math">p</span>)/<span class="math">L</span>⁵ &gt; 0, the growth rate of a Poisson process.</p><p>Substitutions correlated in layers push it to <span class="math">R</span>⁹.</p></div>
+  </div>
+</section>
+
+<section id="fluctuations">
+  <div class="col">
+    <div class="kicker">Fluctuations</div>
+    <h2 class="reveal">The structure factor does not vanish at the origin.</h2>
+    <p class="sub reveal">For a hyperuniform packing S(k) goes to zero as k goes to zero. Here it goes to 49p(1−p)/(L⁵/2 − 7p). Change how often clusters are replaced and how far apart the cavities are.</p>
+  </div>
+  <div class="wide fig split reveal">
+    <div>
+      <svg id="sk" role="img" aria-label="Structure factor against wavenumber: theory curve, simulated points, and the zero baseline of the lattice"></svg>
+      <div class="legend under"><span><i style="background:var(--fg)"></i>theory, diffuse part</span><span><i style="background:var(--accent)"></i>direct sum over configurations</span><span><i style="background:var(--lattice)"></i>D₅ lattice between Bragg peaks</span></div>
+    </div>
+    <div class="side">
+      <div class="seg" role="group" aria-label="Cavity period L" id="segL"><button data-l="4" aria-pressed="true">L = 4</button><button data-l="6" aria-pressed="false">L = 6</button><button data-l="8" aria-pressed="false">L = 8</button></div>
+      <div class="ctl"><span>Probability p</span><input type="range" id="pSl" min="0" max="100" value="50" step="1" aria-label="Substitution probability"><b id="pVal">0.50</b></div>
+      <div class="readout"><span>S(k → 0)<b id="rS">–</b></span><span>Variance constant c<b id="rC">–</b></span></div>
+      <p class="say" id="say"></p>
+      <p class="cap">Wavenumber k along one coordinate axis, in lattice units. The curve is the diffuse part from Section 6.3 of the paper; Bragg peaks of the mean pattern are not drawn. Points: |Σ exp(−ik·x)|²/N summed over every centre of periodic configurations with L = 4, p = ½ (cell 16⁵, about 5 × 10⁵ centres), mean ± s.e.m. over 400 independent configurations.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scope">
+  <div class="wide split even">
+    <div>
+      <div class="kicker">Scope</div>
+      <h2 class="reveal">What this does and does not show.</h2>
+      <p class="sub reveal">The result is narrower than its headline. These are the boundaries.</p>
+    </div>
+    <ul class="list reveal">
+      <li><b>It contradicts the 2003 statement in dimension five</b>, with strict jamming understood through periodic boundary conditions.</li>
+      <li><b>It does not contradict the refined conjecture.</b> Torquato's 2021 version asks for defect-free packings, and these substitutions are point defects.</li>
+      <li><b>Infinite, non-periodic packings</b> are shown rigid against finitely supported motions, and to first order against motions that vanish at infinity. Nothing stronger is claimed.</li>
+      <li><b>Dimensions two and three are untouched.</b> The swap relies on the exact contact geometry of D₅.</li>
+      <li><b>Status: preprint,</b> not yet peer reviewed. The proofs are cross-checked numerically on small cells; the scripts are in the repository.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="paper">
+  <div class="wide split even">
+    <div>
+      <div class="kicker">Paper</div>
+      <h2 class="reveal">Read the details.</h2>
+      <p class="sub reveal">Proofs, the prior-art discussion and the numerical cross-checks are in the paper and the repository.</p>
+      <div class="btns reveal" style="margin-top:26px">
+        <a class="btn" href="d5_jamming.pdf">Read the paper</a>
+        <a class="btn ghost" aria-disabled="true" title="The arXiv link will be added here">arXiv · soon</a>
+        <a class="btn ghost" href="https://github.com/ChenNeuro/d5-jamming">Code</a>
+        <button class="btn ghost" id="copy">Copy BibTeX</button>
+      </div>
+    </div>
+<pre id="bib">@misc{chen2026d5jamming,
+  title  = {Saturated, Strictly Jammed Periodic Approximants with a Non-Hyperuniform Random Limit in Dimension Five},
+  author = {Chen, Yihao},
+  year   = {2026},
+  note   = {Preprint}
+}</pre>
+  </div>
+</section>
+
+<footer><div class="col">Every figure on this page is computed from the construction itself by <code>make_page_assets.py</code> in the repository. The page loads nothing from other servers. © 2026 the author.</div></footer>
+
+<script src="data/sk.js"></script>
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+$("#theme").onclick = () => { const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; r.dataset.theme = dark ? "light" : "dark"; draw(); };
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.1});
+$$(".reveal").forEach(el => io.observe(el));
+
+/* ---------- hero compare ---------- */
+const st = $("#stage"), cmps = $$("#stage .cmp");
+function setPos(p){ p = Math.max(0, Math.min(100, p)); cmps.forEach(c => c.style.setProperty("--pos", p + "%")); st.dataset.pos = p; }
+function fromEvent(c, e){ const r = c.getBoundingClientRect(); setPos((e.clientX - r.left) / r.width * 100); }
+cmps.forEach(c => {
+  c.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || e.buttons) { st.classList.remove("anim"); fromEvent(c, e); } });
+  c.addEventListener("pointerdown", e => { st.classList.remove("anim"); fromEvent(c, e); });
+});
+cmps[0].addEventListener("keydown", e => { const d = e.key === "ArrowLeft" ? -4 : e.key === "ArrowRight" ? 4 : 0; if (d) { setPos((+st.dataset.pos || 50) + d); e.preventDefault(); } });
+setPos(50);
+if (!reduce) { let played = false; new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !played) { played = true; o.disconnect(); st.classList.add("anim");
+  [[600, 22], [1300, 74], [2000, 50]].forEach(([t, p]) => setTimeout(() => { if (st.classList.contains("anim")) setPos(p); }, t)); } }, {threshold:.4}).observe(st); }
+
+/* ---------- structure factor ---------- */
+const SIM = window.D5_SK || null;
+let Lc = 4, p = 0.5;
+const cells = L => Math.pow(L, 5) / 2;
+const S = (k, L, q) => q * (1 - q) * Math.pow(1 - 8 * Math.cos(k / 2), 2) / (cells(L) - 7 * q);   /* diffuse part along e1 */
+const KAPPA5 = 8 * Math.PI * Math.PI / 15;
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, text){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+function nice(v){ const e = Math.pow(10, Math.floor(Math.log10(v))), m = v / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * e; }
+function fmt(v){ if (v === 0) return "0"; return v >= 0.01 ? v.toFixed(4) : v >= 0.0001 ? v.toFixed(5) : v.toExponential(1); }
+function draw(){
+  const svg = $("#sk"), W = 640, H = 400, m = {l:62, r:16, t:18, b:46};
+  const fg = css("--fg"), muted = css("--muted"), line = css("--line"), accent = css("--accent"), lat = css("--lattice"), bg = css("--bg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.replaceChildren();
+  const showSim = SIM && Lc === SIM.L && Math.abs(p - SIM.p) < 1e-9;
+  let ymax = 0; for (let i = 0; i <= 200; i++) ymax = Math.max(ymax, S(2 * Math.PI * i / 200, Lc, p));
+  if (showSim) SIM.S.forEach((v, i) => ymax = Math.max(ymax, v + SIM.sem[i]));
+  const step = nice((ymax || 0.04) / 4), top = Math.max(step * Math.ceil((ymax || 0.04) * 1.08 / step), step);
+  const X = k => m.l + k / (2 * Math.PI) * (W - m.l - m.r), Y = v => H - m.b - v / top * (H - m.t - m.b);
+  for (let v = 0; v <= top + 1e-12; v += step) {
+    svg.append(el("line", {x1:m.l, x2:W - m.r, y1:Y(v), y2:Y(v), stroke:line, "stroke-width":1}));
+    svg.append(el("text", {x:m.l - 10, y:Y(v) + 4.5, "text-anchor":"end", "font-size":13, fill:muted}, v === 0 ? "0" : +v.toPrecision(3)));
+  }
+  [["0", 0], ["π/2", .25], ["π", .5], ["3π/2", .75], ["2π", 1]].forEach(([t, f]) => {
+    const x = m.l + f * (W - m.l - m.r);
+    svg.append(el("line", {x1:x, x2:x, y1:H - m.b, y2:H - m.b + 5, stroke:muted, "stroke-width":1}));
+    svg.append(el("text", {x, y:H - m.b + 21, "text-anchor":"middle", "font-size":13, fill:muted}, t));
+  });
+  svg.append(el("text", {x:(m.l + W - m.r) / 2, y:H - 6, "text-anchor":"middle", "font-size":13, fill:muted}, "wavenumber k"));
+  svg.append(el("text", {x:16, y:(m.t + H - m.b) / 2, "text-anchor":"middle", "font-size":13, fill:muted, transform:`rotate(-90 16 ${(m.t + H - m.b) / 2})`}, "S(k)"));
+  svg.append(el("line", {x1:m.l, x2:W - m.r, y1:Y(0), y2:Y(0), stroke:lat, "stroke-width":2.5, "stroke-dasharray":"7 5"}));
+  let d = ""; for (let i = 0; i <= 300; i++) { const k = 2 * Math.PI * i / 300; d += (i ? "L" : "M") + X(k).toFixed(1) + " " + Y(S(k, Lc, p)).toFixed(1); }
+  svg.append(el("path", {d, fill:"none", stroke:fg, "stroke-width":2.4, "stroke-linejoin":"round"}));
+  if (showSim) SIM.k.forEach((k, i) => {
+    const x = X(k), a = Y(SIM.S[i] - SIM.sem[i]), b = Y(SIM.S[i] + SIM.sem[i]);
+    svg.append(el("line", {x1:x, x2:x, y1:a, y2:b, stroke:accent, "stroke-width":1.6}));
+    svg.append(el("circle", {cx:x, cy:Y(SIM.S[i]), r:5, fill:accent, stroke:bg, "stroke-width":1.5}));
+  });
+  const s0 = S(0, Lc, p);
+  svg.append(el("rect", {x:X(0) - 5.5, y:Y(s0) - 5.5, width:11, height:11, fill:fg}));
+  svg.append(el("text", {x:X(0) + 14, y:Math.max(Y(s0) - 12, m.t + 12), "font-size":14, "font-weight":620, fill:fg}, "S(k → 0) = " + fmt(s0)));
+  $("#rS").textContent = fmt(s0);
+  $("#rC").textContent = fmt(49 * KAPPA5 * p * (1 - p) / Math.pow(Lc, 5));
+  $("#pVal").textContent = p.toFixed(2);
+  const say = $("#say");
+  if (p === 0) say.innerHTML = "At <b>p = 0</b> nothing is replaced. This is the D₅ lattice itself, and the diffuse part vanishes.";
+  else if (p === 1) say.innerHTML = "At <b>p = 1</b> every cluster is replaced. The packing is periodic again, and the diffuse part vanishes.";
+  else say.innerHTML = `About <b>${Math.round(p * 100)}%</b> of the clusters are replaced, one cavity per ${Lc}⁵ = ${Math.pow(Lc, 5)} units of volume. S(k → 0) = <b>${fmt(s0)}</b>: zero would be hyperuniform, one is a Poisson process.` + (showSim ? "" : " Simulated points are shown at L = 4, p = 0.50.");
+}
+$("#pSl").addEventListener("input", e => { p = e.target.value / 100; draw(); });
+$$("#segL button").forEach(b => b.onclick = () => { Lc = +b.dataset.l; $$("#segL button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+draw();
+
+$("#copy").onclick = async e => { try { await navigator.clipboard.writeText($("#bib").textContent); e.target.textContent = "Copied"; } catch (_) { e.target.textContent = "Select and copy"; } setTimeout(() => e.target.textContent = "Copy BibTeX", 1600); };
+})();
+</script>
+</body>
+</html>

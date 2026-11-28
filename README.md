@@ -1,28 +1,27 @@
 # D5 jamming
 
-Sources for **Saturated, Strictly Jammed Periodic Approximants with a Non-Hyperuniform Random Limit in Dimension Five**
+Project page for **Saturated, Strictly Jammed Periodic Approximants with a Non-Hyperuniform Random Limit in Dimension Five**
 
 Yihao Chen, College of Engineering, Peking University
 
+- Project page: https://chenneuro.github.io/d5-jamming/
 - Paper (PDF): [d5_jamming.pdf](d5_jamming.pdf); LaTeX source: [d5_jamming.tex](d5_jamming.tex)
 - arXiv: link to be added
 - Numerical cross-checks: [check_finite.py](check_finite.py), [check_jamming_lp.py](check_jamming_lp.py), [check_bar_nullity.py](check_bar_nullity.py)
-- Research notes, revision log and prior-art search (Chinese): [NOTES.zh.md](NOTES.zh.md)
 
-In the root lattice D5, a cluster of eight spheres can be replaced by a single sphere without losing saturation or strict jamming. Doing this at random in the cells of a sublattice gives saturated packings of identical spheres whose periodic approximants are strictly jammed with respect to every period lattice, but whose number variance grows like the window volume. Under the periodic-boundary notion of strict jamming this contradicts, in dimension five, the original Torquato–Stillinger conjecture that strictly jammed saturated packings are hyperuniform. It does not contradict the later "defect-free" refinement of that conjecture.
+![Cross-sections of the D5 lattice packing before and after the eight-to-one substitution, one cavity in both states, and the structure factor, which stays positive as k goes to 0](assets/hero.png)
+
+*Top: a three-dimensional cross-section (x₄ = ½, x₅ = 0) of the five-dimensional packing, two layers deep, before and after one random draw of substitutions at p = ½. Lattice spheres are cut off-centre and look smaller than an inserted sphere, which is cut through its centre; all spheres are congruent. Bottom right: structure factor along a coordinate axis for L = 4, p = ½; points are direct sums over 400 periodic configurations (mean ± s.e.m.), the curve is the diffuse part from Section 6.3.*
+
+In the root lattice D5, a cluster of eight spheres can be replaced by a single sphere without losing saturation or strict jamming. Doing this at random in the cells of a sublattice gives saturated packings of identical spheres whose periodic approximants are strictly jammed with respect to every period lattice, but whose number variance grows like the window volume. Under the periodic-boundary notion of strict jamming this contradicts, in dimension five, the original Torquato–Stillinger conjecture that strictly jammed saturated packings are hyperuniform. It does not contradict the later "defect-free" refinement of that conjecture, and dimensions two and three are not addressed.
 
 ## Status
 
-This is a preprint draft. Please read it with the following in mind.
+Preprint, not yet peer reviewed. The proofs were checked line by line with AI assistance and cross-checked numerically on small cells; what was run, and what was not, is listed in [NOTES.zh.md](NOTES.zh.md) (Chinese). [D5Jamming.lean](D5Jamming.lean) is a partial, uncompiled formalization of a few scalar lemmas; the paper does not use it.
 
-- **Not peer reviewed, and not independently verified.** The proofs have been checked line by line with AI assistance and cross-checked numerically in small cases; no human expert has refereed them yet.
-- **Numerical checks are sanity checks, not proofs.** A linear-programming test of first-order strict jamming passes for the smallest supercell (L = M = 4); the bar framework on intact contact lines has a five-dimensional null space for (L, M) = (4,4), (4,8), (8,8); random searches find no void of radius √2. The full linear program for larger cells did not finish.
-- **The Lean file is partial and has never been compiled.** [D5Jamming.lean](D5Jamming.lean) states scalar inequalities and finite modular checks for the instance L = 8 only. The paper does not rely on it.
-- **Scope.** Strict jamming is proved for periodic packings (all period lattices). For nonperiodic realizations the paper proves rigidity against finitely supported corrections and first-order rigidity against corrections vanishing at infinity; see the paper for what is and is not claimed about infinite packings. Dimensions two and three are not addressed.
+## Reproducing
 
-## Reproducing the checks
-
-Python 3 with numpy and scipy.
+Python 3 with numpy and scipy; the figures also need pillow and matplotlib.
 
 ```sh
 python check_finite.py                      # exact modular certificates, L = 4..12
@@ -30,6 +29,7 @@ python check_jamming_lp.py 4 4 backbone     # LP test of strict jamming, ~15 s
 python check_jamming_lp.py 4 4 fillB        # same, every cavity substituted
 python check_jamming_lp.py 2 4 backbone     # negative control: reports unjamming
 python check_bar_nullity.py 8 8             # null space dimension, ~4 min
+python make_page_assets.py                  # images and data for the project page
 ```
 
 Compile the paper with `pdflatex d5_jamming.tex` (twice) or `latexmk -pdf d5_jamming.tex`.
@@ -44,5 +44,9 @@ Compile the paper with `pdflatex d5_jamming.tex` (twice) or `latexmk -pdf d5_jam
   note   = {Preprint}
 }
 ```
+
+## About this repository
+
+The project page is a self-contained static site (`index.html`, `assets/`, `data/`). It loads nothing from other servers. Every figure is computed from the construction itself by `make_page_assets.py`.
 
 © 2026 the author.

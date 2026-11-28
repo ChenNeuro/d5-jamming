@@ -9,6 +9,8 @@
 - `check_finite.py` 和 `finite_checks.txt`：精确整数有限检查（模 L 证书，L = 4, 6, 8, 10, 12）及实际输出。
 - `check_jamming_lp.py`：一阶严格堵塞的线性规划检验（含应变、tr E ≤ 0）以及最小球心距、最大空洞的数值搜索。需要 numpy、scipy。
 - `check_bar_nullity.py`：完整接触线杆系刚度矩阵的零空间维数（应为 5，仅平移）。需要 numpy、scipy。
+- `index.html`、`assets/`、`data/`、`.nojekyll`：项目主页（仿 RIDGER 主页的结构与样式，纯静态、不加载外部资源）。
+- `make_page_assets.py`：生成主页与 README 用到的全部图像和结构因子数据。球体图是五维堆积的三维截面 x₄ = ½、x₅ = 0（取两层）；结构因子点是对 L = 4、p = ½、胞长 16 的周期构型逐球心直接求和，400 个独立构型取均值。需要 numpy、pillow、matplotlib。
 
 ## 编译
 TeX：`pdflatex d5_jamming.tex` 两次，或者 `latexmk -pdf d5_jamming.tex`。重写后的 `.tex` 已于 2026-11-28 实际编译通过：无错误、无未定义引用、无 overfull/underfull 警告。

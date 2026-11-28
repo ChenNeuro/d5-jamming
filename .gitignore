@@ -13,3 +13,6 @@ D5_jamming_research.zip
 # Python
 __pycache__/
 *.pyc
+
+# local preview config
+.claude/
