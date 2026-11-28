@@ -87,7 +87,7 @@ cobj = rng.standard_normal(nv)
 worst = 0.0
 for sgn in (() if os.environ.get("SKIPLP") else (1, -1)):
     t0 = time.time()
-    res = linprog(-sgn * cobj, A_ub=-A, b_ub=np.zeros(m + 1), bounds=bounds, method="highs")
+    res = linprog(-sgn * cobj, A_ub=-A, b_ub=np.zeros(m + 1), bounds=bounds, method=os.environ.get("LPMETHOD", "highs"))
     val = -res.fun
     worst = max(worst, abs(val))
     print(f"LP sign {sgn:+d}: status={res.status} max objective={val:.3e} "

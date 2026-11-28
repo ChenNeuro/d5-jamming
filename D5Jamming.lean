@@ -5,9 +5,14 @@ import Mathlib
 
 Companion to `d5_jamming.tex`. This file contains exact algebraic lemmas and
 finite modular checks, plus definitions of the global geometric objects.
-It is NOT a formal proof of the main manuscript theorem. The Lean toolchain
-was not available when this file was prepared, so elaboration has not been
-verified. No theorem below uses an admitted proof or a custom axiom.
+It is NOT a formal proof of the main manuscript theorem: the reduction from
+the geometric statements to these lemmas is not formalized.
+
+Checked with Lean 4.37.0-rc1 and mathlib v4.37.0-rc1 (revision 31ce06ea):
+the file compiles without errors, contains no `sorry`, and `#print axioms`
+reports only `propext`, `Classical.choice` and `Quot.sound` for every theorem.
+The finite checks are proved by `decide`, i.e. by kernel reduction.
+The modular certificates below are for the instance L = 8 of the manuscript.
 
 Coordinates in the manuscript are indexed 1,...,5; here they are 0,...,4.
 The squared exclusion distance is 2, so no square roots are required.
@@ -27,7 +32,7 @@ def hole (x : ZVec) : Prop :=
 
 def realVec (x : ZVec) : Vec := fun i => (x i : ℝ)
 
-def center : Vec := fun i => if i = 4 then 0 else 1 / 2
+noncomputable def center : Vec := fun i => if i = 4 then 0 else 1 / 2
 
 def sqDist (x y : Vec) : ℝ := ∑ i : Fin 5, (x i - y i)^2
 
@@ -47,7 +52,7 @@ def anchor (z : ZVec) : Vec := fun i => 8 * (z i : ℝ)
 
 def restored (z : ZVec) (x : ZVec) : Vec := anchor z + realVec x
 
-def inserted (z : ZVec) : Vec := anchor z + center
+noncomputable def inserted (z : ZVec) : Vec := anchor z + center
 
 def packingCenters (mark : ZVec → Bool) : Set Vec :=
   (realVec '' backboneZ) ∪
@@ -65,15 +70,15 @@ abbrev oddBits (b : Bits) : Prop := ¬ evenBits b
 
 theorem eight_even_bits :
     (Finset.univ.filter (fun b : Bits => evenBits b)).card = 8 := by
-  native_decide
+  decide
 
 theorem eight_odd_bits :
     (Finset.univ.filter (fun b : Bits => oddBits b)).card = 8 := by
-  native_decide
+  decide
 
 theorem sixteen_contact_choices :
     (Finset.univ.filter (fun b : Bits × Fin 2 => oddBits b.1)).card = 16 := by
-  native_decide
+  decide
 
 -- Integer coordinates multiplied by 2: the new center is (1,1,1,1,0).
 -- The exclusion squared distance in these doubled units is 8.
@@ -84,13 +89,13 @@ def doubledMotifDistance (b : Bits) (fifth : ℤ) : ℤ :=
     (2 * (b.2.2.2.val : ℤ) - 1)^2 + (2 * fifth)^2
 
 theorem old_motif_distance : ∀ b : Bits, doubledMotifDistance b 0 = 4 := by
-  native_decide
+  decide
 
 theorem upper_contact_distance : ∀ b : Bits, doubledMotifDistance b 1 = 8 := by
-  native_decide
+  decide
 
 theorem lower_contact_distance : ∀ b : Bits, doubledMotifDistance b (-1) = 8 := by
-  native_decide
+  decide
 
 /-! ## 2. Scalar saturation certificates (Section 3)
 These are the actual real inequalities used in the nearest-point proof.
@@ -223,22 +228,22 @@ abbrev safe5 (a : Fin 8) : Prop := a ≠ 0
 -- One safe coordinate j <= 4, fifth coordinate initially zero.
 theorem line_j_safe : ∀ a : Fin 8, safe4 a →
     ∀ n : Fin 8, safe4 (a+n) ∨ safe5 n := by
-  native_decide
+  decide
 
 theorem line_j_two_safe : ∀ a : Fin 8, safe4 a →
     ∃ n : Fin 8, safe4 (a+n) ∧ safe5 n := by
-  native_decide
+  decide
 
 -- Only the fifth coordinate is safe. One sign of e5 ± ei works throughout.
 theorem line_fifth_safe : ∀ s b : Fin 8, safe5 s → ¬ safe4 b →
     (∀ n : Fin 8, safe5 (s+n) ∨ safe4 (b+n)) ∨
     (∀ n : Fin 8, safe5 (s+n) ∨ safe4 (b-n)) := by
-  native_decide
+  decide
 
 theorem line_fifth_two_safe : ∀ s b : Fin 8,
     (∃ n : Fin 8, safe5 (s+n) ∧ safe4 (b+n)) ∧
     (∃ n : Fin 8, safe5 (s+n) ∧ safe4 (b-n)) := by
-  native_decide
+  decide
 
 /-! ## 5. Statistical scalar certificate (Section 6)
 The probability and point-process measure theory is not formalized here.

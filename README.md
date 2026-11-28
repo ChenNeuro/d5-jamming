@@ -7,17 +7,17 @@ Yihao Chen, College of Engineering, Peking University
 - Project page: https://chenneuro.github.io/d5-jamming/
 - Paper (PDF): [d5_jamming.pdf](d5_jamming.pdf); LaTeX source: [d5_jamming.tex](d5_jamming.tex)
 - arXiv: link to be added
-- Numerical cross-checks: [check_finite.py](check_finite.py), [check_jamming_lp.py](check_jamming_lp.py), [check_bar_nullity.py](check_bar_nullity.py)
+- Numerical cross-checks: [check_finite.py](check_finite.py), [check_jamming_lp.py](check_jamming_lp.py), [check_bar_nullity.py](check_bar_nullity.py), [check_layered_variance.py](check_layered_variance.py)
 
 ![Cross-sections of the D5 lattice packing before and after the eight-to-one substitution, one cavity in both states, and the structure factor, which stays positive as k goes to 0](assets/hero.png)
 
 *Top: a three-dimensional cross-section (x₄ = ½, x₅ = 0) of the five-dimensional packing, two layers deep, before and after one random draw of substitutions at p = ½. Lattice spheres are cut off-centre and look smaller than an inserted sphere, which is cut through its centre; all spheres are congruent. Bottom right: structure factor along a coordinate axis for L = 4, p = ½; points are direct sums over 400 periodic configurations (mean ± s.e.m.), the curve is the diffuse part from Section 6.3.*
 
-In the root lattice D5, a cluster of eight spheres can be replaced by a single sphere without losing saturation or strict jamming. Doing this at random in the cells of a sublattice gives saturated packings of identical spheres whose periodic approximants are strictly jammed with respect to every period lattice, but whose number variance grows like the window volume. Under the periodic-boundary notion of strict jamming this contradicts, in dimension five, the original Torquato–Stillinger conjecture that strictly jammed saturated packings are hyperuniform. It does not contradict the later "defect-free" refinement of that conjecture, and dimensions two and three are not addressed.
+In the root lattice D5, a cluster of eight spheres can be replaced by a single sphere without losing saturation or strict jamming. Doing this at random in the cells of a sublattice gives saturated packings of identical spheres whose periodic approximants are strictly jammed with respect to every period lattice, but whose number variance grows like the window volume. Under the periodic-boundary notion of strict jamming this contradicts, in dimension five, the original Torquato–Stillinger conjecture that strictly jammed saturated packings are hyperuniform. Randomness is not essential: a deterministic, limit-periodic arrangement of the substitutions, in which every bounded patch recurs periodically, has number variance at least cR⁸ (Section 6.4). The later "defect-free" refinement of the conjecture comes without a definition of defect, so no counterexample to it is claimed; dimensions two and three are not addressed.
 
 ## Status
 
-Preprint, not yet peer reviewed. The proofs were checked line by line with AI assistance and cross-checked numerically on small cells; what was run, and what was not, is listed in [NOTES.zh.md](NOTES.zh.md) (Chinese). [D5Jamming.lean](D5Jamming.lean) is a partial, uncompiled formalization of a few scalar lemmas; the paper does not use it.
+Preprint, not yet peer reviewed. The proofs were checked line by line with AI assistance and cross-checked numerically on small cells; what was run, and what was not, is listed in [NOTES.zh.md](NOTES.zh.md) (Chinese). [D5Jamming.lean](D5Jamming.lean) machine-checks the scalar inequalities and finite modular certificates used in the proofs (22 lemmas; compiles with Lean 4.37.0-rc1 and mathlib, no `sorry`, standard axioms only). It does not formalize the geometric reductions, so it is a check of the algebra, not of the theorems.
 
 ## Reproducing
 
@@ -29,6 +29,7 @@ python check_jamming_lp.py 4 4 backbone     # LP test of strict jamming, ~15 s
 python check_jamming_lp.py 4 4 fillB        # same, every cavity substituted
 python check_jamming_lp.py 2 4 backbone     # negative control: reports unjamming
 python check_bar_nullity.py 8 8             # null space dimension, ~4 min
+python check_layered_variance.py            # Section 6.4: proof chain and variance exponents, ~1 min
 python make_page_assets.py                  # images and data for the project page
 ```
 

@@ -5,7 +5,7 @@
 ## 文件
 - `d5_jamming.tex`：英文论文源文件，自带参考文献；无外部图片或 BibTeX 依赖。**2026-11-28 审查后已重写**（见“修订记录”）。
 - `d5_jamming.pdf`：由修订后的 `.tex` 用 pdfLaTeX（WSL，TeX Live 2022）实际编译得到，13 页。修订前的旧 PDF 只保留在本地的旧 zip 中，不纳入版本库。
-- `D5Jamming.lean`：Lean 4 + mathlib 部分形式化代码，**未经 Lean 编译验证**，且只覆盖 L = 8 这一实例；论文正文不再引用它。
+- `D5Jamming.lean`：Lean 4 + mathlib 部分形式化代码，共 22 条引理（标量不等式与模 8 的有限证书，对应 L = 8 实例）。**已编译通过**（见“编译”一节）。它不包含从几何命题到这些引理的归约，所以验证的是代数部分而不是定理本身。
 - `check_finite.py` 和 `finite_checks.txt`：精确整数有限检查（模 L 证书，L = 4, 6, 8, 10, 12）及实际输出。
 - `check_jamming_lp.py`：一阶严格堵塞的线性规划检验（含应变、tr E ≤ 0）以及最小球心距、最大空洞的数值搜索。需要 numpy、scipy。
 - `check_bar_nullity.py`：完整接触线杆系刚度矩阵的零空间维数（应为 5，仅平移）。需要 numpy、scipy。
@@ -22,7 +22,7 @@ lake exe cache get
 lake env lean D5Jamming.lean
 ```
 
-项目的 Lean 版本须匹配其 mathlib 版本。该文件从未被实际 elaborate 或经内核检查，上述命令为复核途径而非已经成功运行的记录。文件没有 `sorry`；`native_decide` 依赖编译器公理 `Lean.ofReduceBool`，若要求完全内核归约，应替换为 `decide`。未完成的全局结论仅以 `Prop` 定义或注释列出，并非定理。
+项目的 Lean 版本须匹配其 mathlib 版本。2026-11-28 在 WSL（Ubuntu 22.04）中用 Lean 4.37.0-rc1 与 mathlib v4.37.0-rc1（修订 31ce06ea）实际编译：无错误、无 `sorry`，`#print axioms` 对全部 22 条定理只报告 `propext`、`Classical.choice`、`Quot.sound` 三条标准公理。首次编译时修正了两处（`center` 与 `inserted` 需标记 `noncomputable`），并把有限枚举的证明由 `native_decide` 换成了由内核归约的 `decide`。
 
 ## 数值检查（均非证明）
 ```sh
@@ -46,6 +46,7 @@ python check_bar_nullity.py 8 8             # 约 4 分钟
 3. 非周期配置：仿射无增体积边界加有限支撑修正下刚性；对无穷远趋零的修正一阶刚性（新增命题）。
 4. 独立替换时 Var(N_R) = 49κ₅p(1−p)R⁵/L⁵ + O(R⁴)（由下界加强为精确渐近）；固定粒子数周期系综的小波矢结构因子极限 49p(1−p)/(L⁵/2 − 7p)，L = 4、p = 1/2 时约 0.0241。
 5. 所有确定性结论对任意赋值成立；分层相关的标记场给出 Var(N_R) ≳ R⁹。
+6. （第 6.4 节，新增）确定性的极限周期分层：η_a = v₂(a+ω) 的奇偶，即周期倍增序列。每个有界图案都沿一个满秩格周期性重复，周期近似体全部超均匀、饱和、严格堵塞，但极限满足 Var(N_R) ≥ κ₄²R⁸/(5L⁸)（有完整证明）。Fibonacci 分层数值上指数约为 6，未证明。
 
 ## 修订记录（2026-11-28）
 - 空腔周期由固定的 L = 8 推广到任意偶数 L ≥ 4（L = 4 时非超均匀效应约为原来的 32 倍）。
@@ -55,6 +56,12 @@ python check_bar_nullity.py 8 8             # 约 4 分钟
 - 去掉 “Research draft” 页眉、标题脚注和结尾的审查状态表；作者栏填为 Yihao Chen, College of Engineering, Peking University。
 - 参考文献表改为与 RIDGER 论文（*Seen but Not Connected*）一致的格式：按第一作者姓氏排序、作者全名、期刊全称、“卷(期):页码, 年”，DOI 以标题超链接保留。
 - 新增参考文献：Torquato 2018 (Phys. Rep.)、Torquato 2021、Donev et al. 2004、Bezdek–Bezdek–Connelly 1998。
+
+## 第 6.4 节的数值核对（2026-11-28）
+`python check_layered_variance.py` 实际输出的要点（L = 4）：
+- 证明链逐项成立（R = 20、40、80、160）：2^J ≤ 5R/L；|s_a| ≤ R/2 的层上 W_a/(κ₄R⁴/L⁴) 最小值约 3.98–4.53（证明用的下界是 3）；实测方差 ≥ (2/9)·2^(−J)·ΣW_a² ≥ κ₄²R⁸/(5L⁸)。实测方差约为第一个下界的 2.5 倍、最终下界的 35 倍。
+- 方差的局部指数：周期倍增 8.00（精确计数 R ≤ 160，光滑模型到 R ≈ 8×10⁴）；Fibonacci 5.8–6.2；随机分层 9.00；周期对照约 3.3–3.8（超均匀）。
+- 与 Oğuz–Socolar–Steinhardt–Torquato 2019 的一维指数 α（周期倍增 1、Fibonacci 3）按 Var ≈ R^(9−α) 对应；这个对应关系是本文的启发式，不在该文中，也没有证明。
 
 ## 查新结论（2026-11-28）
 约 30 次检索（arXiv、期刊、引用 arXiv:2103.14989 的 45 篇文献标题、MathOverflow、2025–26 年 AI 辅助数学预印本）**没有发现**已发表的“饱和 + 严格（或集体）堵塞 + 非超均匀”的等径球显式构造，也没有发现“把晶格中一簇球换成更少的球而保持堵塞/饱和”的工作。把握度对 arXiv 与期刊约八成半，对学位论文、报告、博客较低。未能核对的包括：Stillinger–Sakai–Torquato 2003 与 Bezdek–Bezdek–Connelly 1998 的全文、引用 2003 年原文的全部文献。
@@ -68,7 +75,7 @@ python check_bar_nullity.py 8 8             # 约 4 分钟
 
 ## 还未完成
 - 人工通读新 PDF 的排版与内容。
-- Lean 文件的编译与扩展。
+- 把 Lean 形式化扩展到几何归约、骨架刚性和概率部分（目前只覆盖标量与有限引理）。
 - 无限支撑、非周期集体运动的非线性刚性，以及 Bezdek–Bezdek–Connelly 意义下的 uniform stability。
 - 二维、三维的类似构造。
 - 尚无独立同行审查；新颖性见查新结论。
